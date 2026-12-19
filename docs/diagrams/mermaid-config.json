@@ -14,6 +14,7 @@
   },
   "flowchart": {
     "htmlLabels": true,
+    "useMaxWidth": false,
     "curve": "basis",
     "wrappingWidth": 420,
     "nodeSpacing": 28,

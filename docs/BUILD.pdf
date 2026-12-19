@@ -1,9 +1,9 @@
 %PDF-1.4
 %ÿÿÿÿ
 1 0 obj
-<< /CreationDate (D:20261219223457+00'00')
+<< /CreationDate (D:20261219223851+00'00')
 /Creator <feff>
-/ModDate (D:20261219223456+00'00')
+/ModDate (D:20261219223851+00'00')
 /Producer (Asciidoctor PDF 2.3.19, based on Prawn 2.5.0)
 /Title (Building Documentation and Diagrams)
 >>
@@ -11,8 +11,8 @@ endobj
 2 0 obj
 << /Names 10 0 R
 /OpenAction [7 0 R /FitH 841.89]
-/Outlines 32 0 R
-/PageLabels 40 0 R
+/Outlines 34 0 R
+/PageLabels 42 0 R
 /PageMode /UseOutlines
 /Pages 3 0 R
 /Type /Catalog
@@ -21,8 +21,8 @@ endobj
 >>
 endobj
 3 0 obj
-<< /Count 2
-/Kids [7 0 R 18 0 R]
+<< /Count 3
+/Kids [7 0 R 18 0 R 23 0 R]
 /Type /Pages
 >>
 endobj
@@ -995,7 +995,7 @@ Q
 endstream
 endobj
 7 0 obj
-<< /Annots [22 0 R 23 0 R 24 0 R 25 0 R 26 0 R 27 0 R 28 0 R 29 0 R 30 0 R 31 0 R]
+<< /Annots [24 0 R 25 0 R 26 0 R 27 0 R 28 0 R 29 0 R 30 0 R 31 0 R 32 0 R 33 0 R]
 /ArtBox [0 0 595.28 841.89]
 /BleedBox [0 0 595.28 841.89]
 /Contents 6 0 R
@@ -1008,7 +1008,7 @@ endobj
 /F3.0 15 0 R
 >>
 /ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
-/XObject << /Stamp1 42 0 R
+/XObject << /Stamp1 44 0 R
 >>
 >>
 /TrimBox [0 0 595.28 841.89]
@@ -1018,12 +1018,12 @@ endobj
 8 0 obj
 << /BaseFont /6f9bc7+NotoSerif-Bold
 /FirstChar 32
-/FontDescriptor 45 0 R
+/FontDescriptor 47 0 R
 /LastChar 121
 /Subtype /TrueType
-/ToUnicode 46 0 R
+/ToUnicode 48 0 R
 /Type /Font
-/Widths 47 0 R
+/Widths 49 0 R
 >>
 endobj
 9 0 obj
@@ -1035,18 +1035,18 @@ endobj
 >>
 endobj
 11 0 obj
-<< /Names [(__anchor-top) 41 0 R (_cleaning_generated_files) 20 0 R (_notes) 21 0 R (_option_a_local_tools) 16 0 R (_option_b_docker_no_local_installs) 19 0 R (_what_you_can_build) 13 0 R (toc) 9 0 R]
+<< /Names [(__anchor-top) 43 0 R (_cleaning_generated_files) 20 0 R (_notes) 21 0 R (_option_a_local_tools) 16 0 R (_option_b_docker_no_local_installs) 19 0 R (_what_you_can_build) 13 0 R (toc) 9 0 R]
 >>
 endobj
 12 0 obj
 << /BaseFont /1ab78a+NotoSerif
 /FirstChar 32
-/FontDescriptor 49 0 R
+/FontDescriptor 51 0 R
 /LastChar 208
 /Subtype /TrueType
-/ToUnicode 50 0 R
+/ToUnicode 52 0 R
 /Type /Font
-/Widths 51 0 R
+/Widths 53 0 R
 >>
 endobj
 13 0 obj
@@ -1055,30 +1055,30 @@ endobj
 14 0 obj
 << /BaseFont /2f201e+NotoSerif
 /FirstChar 32
-/FontDescriptor 53 0 R
+/FontDescriptor 55 0 R
 /LastChar 34
 /Subtype /TrueType
-/ToUnicode 54 0 R
+/ToUnicode 56 0 R
 /Type /Font
-/Widths 55 0 R
+/Widths 57 0 R
 >>
 endobj
 15 0 obj
 << /BaseFont /8f1ac0+mplus1mn-regular
 /FirstChar 32
-/FontDescriptor 57 0 R
+/FontDescriptor 59 0 R
 /LastChar 126
 /Subtype /TrueType
-/ToUnicode 58 0 R
+/ToUnicode 60 0 R
 /Type /Font
-/Widths 59 0 R
+/Widths 61 0 R
 >>
 endobj
 16 0 obj
 [7 0 R /XYZ 0 388.01571 null]
 endobj
 17 0 obj
-<< /Length 15281
+<< /Length 15551
 >>
 stream
 q
@@ -1967,29 +1967,7 @@ ET
 BT
 66.24 248.146 Td
 /F1.0 10.5 Tf
-<4769744875622073686f777320> Tj
-ET
-
-0.0 0.0 0.0 SCN
-0.0 0.0 0.0 scn
-0.69412 0.12941 0.27451 scn
-0.69412 0.12941 0.27451 SCN
-
-BT
-138.8475 248.146 Td
-/F3.0 10.5 Tf
-<2e6d6d64> Tj
-ET
-
-0.0 0.0 0.0 SCN
-0.0 0.0 0.0 scn
-0.2 0.2 0.2 scn
-0.2 0.2 0.2 SCN
-
-BT
-159.8475 248.146 Td
-/F1.0 10.5 Tf
-[<2066696c6573206173206469616772> 20.01953 <616d732c20736f20796f752063616e2070726576696577207468656d20776974686f757420616e> 20.01953 <7920746f6f6c732e>] TJ
+<4d65726d61696420434c492031312028736e61702920616e6420313220286e706d2920626f746820776f726b2e204c696e657320616e6420736861646f7773206c6f6f6b20736c696768746c7920646966666572656e742e> Tj
 ET
 
 0.0 0.0 0.0 SCN
@@ -2014,10 +1992,67 @@ ET
 
 0.0 Tc
 
-2.17312 Tw
+BT
+66.24 226.366 Td
+ET
+
+0.2 0.2 0.2 scn
+0.2 0.2 0.2 SCN
 
 BT
 66.24 226.366 Td
+/F1.0 10.5 Tf
+<4769744875622073686f777320> Tj
+ET
+
+0.0 0.0 0.0 SCN
+0.0 0.0 0.0 scn
+0.69412 0.12941 0.27451 scn
+0.69412 0.12941 0.27451 SCN
+
+BT
+138.8475 226.366 Td
+/F3.0 10.5 Tf
+<2e6d6d64> Tj
+ET
+
+0.0 0.0 0.0 SCN
+0.0 0.0 0.0 scn
+0.2 0.2 0.2 scn
+0.2 0.2 0.2 SCN
+
+BT
+159.8475 226.366 Td
+/F1.0 10.5 Tf
+[<2066696c6573206173206469616772> 20.01953 <616d732c20736f20796f752063616e2070726576696577207468656d20776974686f757420616e> 20.01953 <7920746f6f6c732e>] TJ
+ET
+
+0.0 0.0 0.0 SCN
+0.0 0.0 0.0 scn
+
+-0.5 Tc
+
+0.0 Tc
+
+-0.5 Tc
+0.2 0.2 0.2 scn
+0.2 0.2 0.2 SCN
+
+BT
+56.8805 204.586 Td
+/F1.0 10.5 Tf
+<a5> Tj
+ET
+
+0.0 0.0 0.0 SCN
+0.0 0.0 0.0 scn
+
+0.0 Tc
+
+2.17312 Tw
+
+BT
+66.24 204.586 Td
 ET
 
 
@@ -2028,7 +2063,7 @@ ET
 2.17312 Tw
 
 BT
-66.24 226.366 Td
+66.24 204.586 Td
 /F1.0 10.5 Tf
 [<5044462072656e646572696e6720737570706f727473207461626c6573206f6620636f6e74656e747320616e6420666f6e742069636f6e732062> 20.01953 <792064656661756c743b20637573746f6d697a6520666c61677320696e20746865>] TJ
 ET
@@ -2039,14 +2074,14 @@ ET
 0.0 0.0 0.0 scn
 
 BT
-66.24 210.586 Td
+66.24 188.806 Td
 ET
 
 0.2 0.2 0.2 scn
 0.2 0.2 0.2 SCN
 
 BT
-66.24 210.586 Td
+66.24 188.806 Td
 /F1.0 10.5 Tf
 [<4d616b> 20.01953 <6566696c65206966206e65656465642e>] TJ
 ET
@@ -2063,7 +2098,7 @@ ET
 0.2 0.2 0.2 SCN
 
 BT
-56.8805 188.806 Td
+56.8805 167.026 Td
 /F1.0 10.5 Tf
 <a5> Tj
 ET
@@ -2074,62 +2109,16 @@ ET
 0.0 Tc
 
 BT
-66.24 188.806 Td
+66.24 167.026 Td
 ET
 
 0.2 0.2 0.2 scn
 0.2 0.2 0.2 SCN
 
 BT
-66.24 188.806 Td
+66.24 167.026 Td
 /F1.0 10.5 Tf
 [<54> 29.78516 <6f2076616c696461746520776974686f7574206465706c6f> 20.01953 <79696e672c2075736520746865204d616b> 20.01953 <6566696c652074617267657473202874686579206e656564206e6574776f726b20616363657373293a>] TJ
-ET
-
-0.0 0.0 0.0 SCN
-0.0 0.0 0.0 scn
-
--0.5 Tc
-
-0.0 Tc
-
--0.5 Tc
-0.2 0.2 0.2 scn
-0.2 0.2 0.2 SCN
-
-BT
-74.954 167.026 Td
-/F1.1 10.5 Tf
-<22> Tj
-ET
-
-0.0 0.0 0.0 SCN
-0.0 0.0 0.0 scn
-
-0.0 Tc
-
-BT
-84.24 167.026 Td
-ET
-
-0.69412 0.12941 0.27451 scn
-0.69412 0.12941 0.27451 SCN
-
-BT
-84.24 167.026 Td
-/F3.0 10.5 Tf
-<6d616b652076616c69646174652d68746d6c> Tj
-ET
-
-0.0 0.0 0.0 SCN
-0.0 0.0 0.0 scn
-0.2 0.2 0.2 scn
-0.2 0.2 0.2 SCN
-
-BT
-178.74 167.026 Td
-/F1.0 10.5 Tf
-[<20d020504f53> 20.01953 <5420656163682048544d4c2066696c6520746f20573343204e752076616c696461746f72202872656d6f7465292e>] TJ
 ET
 
 0.0 0.0 0.0 SCN
@@ -2164,7 +2153,7 @@ ET
 BT
 84.24 145.246 Td
 /F3.0 10.5 Tf
-<6d616b652076616c69646174652d637373> Tj
+<6d616b652076616c69646174652d68746d6c> Tj
 ET
 
 0.0 0.0 0.0 SCN
@@ -2173,9 +2162,9 @@ ET
 0.2 0.2 0.2 SCN
 
 BT
-173.49 145.246 Td
+178.74 145.246 Td
 /F1.0 10.5 Tf
-<20d02053656e64732043535320746f20573343204a696773617720736572766963652e> Tj
+[<20d020504f53> 20.01953 <5420656163682048544d4c2066696c6520746f20573343204e752076616c696461746f72202872656d6f7465292e>] TJ
 ET
 
 0.0 0.0 0.0 SCN
@@ -2210,7 +2199,7 @@ ET
 BT
 84.24 123.466 Td
 /F3.0 10.5 Tf
-<6d616b652076616c69646174652d616c6c> Tj
+<6d616b652076616c69646174652d637373> Tj
 ET
 
 0.0 0.0 0.0 SCN
@@ -2221,42 +2210,53 @@ ET
 BT
 173.49 123.466 Td
 /F1.0 10.5 Tf
+<20d02053656e64732043535320746f20573343204a696773617720736572766963652e> Tj
+ET
+
+0.0 0.0 0.0 SCN
+0.0 0.0 0.0 scn
+
+-0.5 Tc
+
+0.0 Tc
+
+-0.5 Tc
+0.2 0.2 0.2 scn
+0.2 0.2 0.2 SCN
+
+BT
+74.954 101.686 Td
+/F1.1 10.5 Tf
+<22> Tj
+ET
+
+0.0 0.0 0.0 SCN
+0.0 0.0 0.0 scn
+
+0.0 Tc
+
+BT
+84.24 101.686 Td
+ET
+
+0.69412 0.12941 0.27451 scn
+0.69412 0.12941 0.27451 SCN
+
+BT
+84.24 101.686 Td
+/F3.0 10.5 Tf
+<6d616b652076616c69646174652d616c6c> Tj
+ET
+
+0.0 0.0 0.0 SCN
+0.0 0.0 0.0 scn
+0.2 0.2 0.2 scn
+0.2 0.2 0.2 SCN
+
+BT
+173.49 101.686 Td
+/F1.0 10.5 Tf
 <20d02052756e7320626f74682e> Tj
-ET
-
-0.0 0.0 0.0 SCN
-0.0 0.0 0.0 scn
-
--0.5 Tc
-
-0.0 Tc
-
--0.5 Tc
-0.2 0.2 0.2 scn
-0.2 0.2 0.2 SCN
-
-BT
-56.8805 101.686 Td
-/F1.0 10.5 Tf
-<a5> Tj
-ET
-
-0.0 0.0 0.0 SCN
-0.0 0.0 0.0 scn
-
-0.0 Tc
-
-BT
-66.24 101.686 Td
-ET
-
-0.2 0.2 0.2 scn
-0.2 0.2 0.2 SCN
-
-BT
-66.24 101.686 Td
-/F1.0 10.5 Tf
-<4e6f206f75747075742063616e20616c736f206d65616e20746861742057334320646964206e6f7420616e737765722e20496620696e20646f7562742c20636865636b20696e20612062726f777365722e> Tj
 ET
 
 0.0 0.0 0.0 SCN
@@ -2281,10 +2281,45 @@ ET
 
 0.0 Tc
 
-1.33385 Tw
+BT
+66.24 79.906 Td
+ET
+
+0.2 0.2 0.2 scn
+0.2 0.2 0.2 SCN
 
 BT
 66.24 79.906 Td
+/F1.0 10.5 Tf
+<4e6f206f75747075742063616e20616c736f206d65616e20746861742057334320646964206e6f7420616e737765722e20496620696e20646f7562742c20636865636b20696e20612062726f777365722e> Tj
+ET
+
+0.0 0.0 0.0 SCN
+0.0 0.0 0.0 scn
+
+-0.5 Tc
+
+0.0 Tc
+
+-0.5 Tc
+0.2 0.2 0.2 scn
+0.2 0.2 0.2 SCN
+
+BT
+56.8805 58.126 Td
+/F1.0 10.5 Tf
+<a5> Tj
+ET
+
+0.0 0.0 0.0 SCN
+0.0 0.0 0.0 scn
+
+0.0 Tc
+
+1.33385 Tw
+
+BT
+66.24 58.126 Td
 ET
 
 
@@ -2295,29 +2330,13 @@ ET
 1.33385 Tw
 
 BT
-66.24 79.906 Td
+66.24 58.126 Td
 /F1.0 10.5 Tf
 [<4966207468652048544d4c2076616c696461746f722072> 20.01953 <6174652d6c696d697473206f722073686f77732061206368616c6c656e676520706167652c207761697420616e64207265747279206f722076616c6964617465207061676573>] TJ
 ET
 
 
 0.0 Tw
-0.0 0.0 0.0 SCN
-0.0 0.0 0.0 scn
-
-BT
-66.24 64.126 Td
-ET
-
-0.2 0.2 0.2 scn
-0.2 0.2 0.2 SCN
-
-BT
-66.24 64.126 Td
-/F1.0 10.5 Tf
-<696e646976696475616c6c7920696e20612062726f777365722e> Tj
-ET
-
 0.0 0.0 0.0 SCN
 0.0 0.0 0.0 scn
 q
@@ -2357,7 +2376,7 @@ endobj
 /F3.0 15 0 R
 >>
 /ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
-/XObject << /Stamp2 43 0 R
+/XObject << /Stamp2 45 0 R
 >>
 >>
 /TrimBox [0 0 595.28 841.89]
@@ -2374,6 +2393,70 @@ endobj
 [18 0 R /XYZ 0 418.31 null]
 endobj
 22 0 obj
+<< /Length 393
+>>
+stream
+q
+
+BT
+66.24 793.926 Td
+ET
+
+/DeviceRGB cs
+0.2 0.2 0.2 scn
+/DeviceRGB CS
+0.2 0.2 0.2 SCN
+
+BT
+66.24 793.926 Td
+/F1.0 10.5 Tf
+<696e646976696475616c6c7920696e20612062726f777365722e> Tj
+ET
+
+0.0 0.0 0.0 SCN
+0.0 0.0 0.0 scn
+q
+0.0 0.0 0.0 scn
+0.0 0.0 0.0 SCN
+1 w
+0 J
+0 j
+[] 0 d
+/Stamp1 Do
+0.2 0.2 0.2 scn
+0.2 0.2 0.2 SCN
+
+BT
+541.009 14.263 Td
+/F1.0 9 Tf
+<33> Tj
+ET
+
+0.0 0.0 0.0 SCN
+0.0 0.0 0.0 scn
+Q
+Q
+
+endstream
+endobj
+23 0 obj
+<< /ArtBox [0 0 595.28 841.89]
+/BleedBox [0 0 595.28 841.89]
+/Contents 22 0 R
+/CropBox [0 0 595.28 841.89]
+/MediaBox [0 0 595.28 841.89]
+/Parent 3 0 R
+/Resources << /Font << /F1.0 12 0 R
+>>
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/XObject << /Stamp1 44 0 R
+>>
+>>
+/TrimBox [0 0 595.28 841.89]
+/Type /Page
+>>
+endobj
+24 0 obj
 << /Border [0 0 0]
 /Dest (_what_you_can_build)
 /Rect [48.24 659.75 146.247 674.03]
@@ -2381,7 +2464,7 @@ endobj
 /Type /Annot
 >>
 endobj
-23 0 obj
+25 0 obj
 << /Border [0 0 0]
 /Dest (_what_you_can_build)
 /Rect [541.1705 659.75 547.04 674.03]
@@ -2389,7 +2472,7 @@ endobj
 /Type /Annot
 >>
 endobj
-24 0 obj
+26 0 obj
 << /Border [0 0 0]
 /Dest (_option_a_local_tools)
 /Rect [48.24 641.27 151.6335 655.55]
@@ -2397,7 +2480,7 @@ endobj
 /Type /Annot
 >>
 endobj
-25 0 obj
+27 0 obj
 << /Border [0 0 0]
 /Dest (_option_a_local_tools)
 /Rect [541.1705 641.27 547.04 655.55]
@@ -2405,7 +2488,7 @@ endobj
 /Type /Annot
 >>
 endobj
-26 0 obj
+28 0 obj
 << /Border [0 0 0]
 /Dest (_option_b_docker_no_local_installs)
 /Rect [48.24 622.79 220.57629 637.07]
@@ -2413,7 +2496,7 @@ endobj
 /Type /Annot
 >>
 endobj
-27 0 obj
+29 0 obj
 << /Border [0 0 0]
 /Dest (_option_b_docker_no_local_installs)
 /Rect [541.1705 622.79 547.04 637.07]
@@ -2421,7 +2504,7 @@ endobj
 /Type /Annot
 >>
 endobj
-28 0 obj
+30 0 obj
 << /Border [0 0 0]
 /Dest (_cleaning_generated_files)
 /Rect [48.24 604.31 168.30729 618.59]
@@ -2429,7 +2512,7 @@ endobj
 /Type /Annot
 >>
 endobj
-29 0 obj
+31 0 obj
 << /Border [0 0 0]
 /Dest (_cleaning_generated_files)
 /Rect [541.1705 604.31 547.04 618.59]
@@ -2437,7 +2520,7 @@ endobj
 /Type /Annot
 >>
 endobj
-30 0 obj
+32 0 obj
 << /Border [0 0 0]
 /Dest (_notes)
 /Rect [48.24 585.83 76.359 600.11]
@@ -2445,7 +2528,7 @@ endobj
 /Type /Annot
 >>
 endobj
-31 0 obj
+33 0 obj
 << /Border [0 0 0]
 /Dest (_notes)
 /Rect [541.1705 585.83 547.04 600.11]
@@ -2453,112 +2536,85 @@ endobj
 /Type /Annot
 >>
 endobj
-32 0 obj
-<< /Count 7
-/First 33 0 R
-/Last 39 0 R
-/Type /Outlines
->>
-endobj
-33 0 obj
-<< /Count 0
-/Dest [7 0 R /XYZ 0 841.89 null]
-/Next 34 0 R
-/Parent 32 0 R
-/Title <feff004200750069006c00640069006e006700200044006f00630075006d0065006e0074006100740069006f006e00200061006e00640020004400690061006700720061006d0073>
->>
-endobj
 34 0 obj
-<< /Count 0
-/Dest [7 0 R /XYZ 0 841.89 null]
-/Next 35 0 R
-/Parent 32 0 R
-/Prev 33 0 R
-/Title <feff005400610062006c00650020006f006600200043006f006e00740065006e00740073>
+<< /Count 7
+/First 35 0 R
+/Last 41 0 R
+/Type /Outlines
 >>
 endobj
 35 0 obj
 << /Count 0
-/Dest [7 0 R /XYZ 0 520.65571 null]
+/Dest [7 0 R /XYZ 0 841.89 null]
 /Next 36 0 R
-/Parent 32 0 R
-/Prev 34 0 R
-/Title <feff005700680061007400200079006f0075002000630061006e0020006200750069006c0064>
+/Parent 34 0 R
+/Title <feff004200750069006c00640069006e006700200044006f00630075006d0065006e0074006100740069006f006e00200061006e00640020004400690061006700720061006d0073>
 >>
 endobj
 36 0 obj
 << /Count 0
-/Dest [7 0 R /XYZ 0 388.01571 null]
+/Dest [7 0 R /XYZ 0 841.89 null]
 /Next 37 0 R
-/Parent 32 0 R
+/Parent 34 0 R
 /Prev 35 0 R
-/Title <feff004f007000740069006f006e00200041003a0020004c006f00630061006c00200074006f006f006c0073>
+/Title <feff005400610062006c00650020006f006600200043006f006e00740065006e00740073>
 >>
 endobj
 37 0 obj
 << /Count 0
-/Dest [18 0 R /XYZ 0 658.03 null]
+/Dest [7 0 R /XYZ 0 520.65571 null]
 /Next 38 0 R
-/Parent 32 0 R
+/Parent 34 0 R
 /Prev 36 0 R
-/Title <feff004f007000740069006f006e00200042003a00200044006f0063006b0065007200200028006e006f0020006c006f00630061006c00200069006e007300740061006c006c00730029>
+/Title <feff005700680061007400200079006f0075002000630061006e0020006200750069006c0064>
 >>
 endobj
 38 0 obj
 << /Count 0
-/Dest [18 0 R /XYZ 0 535.17 null]
+/Dest [7 0 R /XYZ 0 388.01571 null]
 /Next 39 0 R
-/Parent 32 0 R
+/Parent 34 0 R
 /Prev 37 0 R
-/Title <feff0043006c00650061006e0069006e0067002000670065006e006500720061007400650064002000660069006c00650073>
+/Title <feff004f007000740069006f006e00200041003a0020004c006f00630061006c00200074006f006f006c0073>
 >>
 endobj
 39 0 obj
 << /Count 0
-/Dest [18 0 R /XYZ 0 418.31 null]
-/Parent 32 0 R
+/Dest [18 0 R /XYZ 0 658.03 null]
+/Next 40 0 R
+/Parent 34 0 R
 /Prev 38 0 R
-/Title <feff004e006f007400650073>
+/Title <feff004f007000740069006f006e00200042003a00200044006f0063006b0065007200200028006e006f0020006c006f00630061006c00200069006e007300740061006c006c00730029>
 >>
 endobj
 40 0 obj
-<< /Nums [0 << /P (1)
->> 1 << /P (2)
->>]
+<< /Count 0
+/Dest [18 0 R /XYZ 0 535.17 null]
+/Next 41 0 R
+/Parent 34 0 R
+/Prev 39 0 R
+/Title <feff0043006c00650061006e0069006e0067002000670065006e006500720061007400650064002000660069006c00650073>
 >>
 endobj
 41 0 obj
-[7 0 R /XYZ 0 841.89 null]
+<< /Count 0
+/Dest [18 0 R /XYZ 0 418.31 null]
+/Parent 34 0 R
+/Prev 40 0 R
+/Title <feff004e006f007400650073>
+>>
 endobj
 42 0 obj
-<< /BBox [0 0 595.28 841.89]
-/Length 165
-/Subtype /Form
-/Type /XObject
+<< /Nums [0 << /P (1)
+>> 1 << /P (2)
+>> 2 << /P (3)
+>>]
 >>
-stream
-q
-/DeviceRGB cs
-0.0 0.0 0.0 scn
-/DeviceRGB CS
-0.0 0.0 0.0 SCN
-1 w
-0 J
-0 j
-[] 0 d
-q
-/DeviceRGB CS
-0.86667 0.86667 0.86667 SCN
-0.25 w
-48.24 30.0 m
-547.04 30.0 l
-S
-Q
-Q
-
-endstream
 endobj
 43 0 obj
+[7 0 R /XYZ 0 841.89 null]
+endobj
+44 0 obj
 << /BBox [0 0 595.28 841.89]
 /Length 165
 /Subtype /Form
@@ -2586,7 +2642,35 @@ Q
 
 endstream
 endobj
-44 0 obj
+45 0 obj
+<< /BBox [0 0 595.28 841.89]
+/Length 165
+/Subtype /Form
+/Type /XObject
+>>
+stream
+q
+/DeviceRGB cs
+0.0 0.0 0.0 scn
+/DeviceRGB CS
+0.0 0.0 0.0 SCN
+1 w
+0 J
+0 j
+[] 0 d
+q
+/DeviceRGB CS
+0.86667 0.86667 0.86667 SCN
+0.25 w
+48.24 30.0 m
+547.04 30.0 l
+S
+Q
+Q
+
+endstream
+endobj
+46 0 obj
 << /Length 11428
 /Length1 11428
 >>
@@ -2635,13 +2719,13 @@ m (B0CØ•”×ŒCYK/-&V ,4	mmþÏÑÌÚ7kejh3   )  b 1  )532>54.+5!3>32
   	  4 Copyright 2012 Google Inc. All Rights Reserved.Noto SerifBoldMonotype Imaging - Noto Serif BoldNoto Serif BoldVersion 1.066f9bc7+NotoSerif-BoldNoto is a trademark of Google Inc.Monotype Imaging Inc.Monotype Design TeamData hinted. Designed by Monotype design team.http://www.google.com/get/noto/http://www.monotype.com/studioThis Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.http://scripts.sil.org/OFL C o p y r i g h t   2 0 1 2   G o o g l e   I n c .   A l l   R i g h t s   R e s e r v e d . N o t o   S e r i f B o l d M o n o t y p e   I m a g i n g   -   N o t o   S e r i f   B o l d N o t o   S e r i f   B o l d V e r s i o n   1 . 0 6 N o t o   i s   a   t r a d e m a r k   o f   G o o g l e   I n c . M o n o t y p e   I m a g i n g   I n c . M o n o t y p e   D e s i g n   T e a m D a t a   h i n t e d .   D e s i g n e d   b y   M o n o t y p e   d e s i g n   t e a m . h t t p : / / w w w . g o o g l e . c o m / g e t / n o t o / h t t p : / / w w w . m o n o t y p e . c o m / s t u d i o T h i s   F o n t   S o f t w a r e   i s   l i c e n s e d   u n d e r   t h e   S I L   O p e n   F o n t   L i c e n s e ,   V e r s i o n   1 . 1 .   T h i s   F o n t   S o f t w a r e   i s   d i s t r i b u t e d   o n   a n   " A S   I S "   B A S I S ,   W I T H O U T   W A R R A N T I E S   O R   C O N D I T I O N S   O F   A N Y   K I N D ,   e i t h e r   e x p r e s s   o r   i m p l i e d .   S e e   t h e   S I L   O p e n   F o n t   L i c e n s e   f o r   t h e   s p e c i f i c   l a n g u a g e ,   p e r m i s s i o n s   a n d   l i m i t a t i o n s   g o v e r n i n g   y o u r   u s e   o f   t h i s   F o n t   S o f t w a r e . h t t p : / / s c r i p t s . s i l . o r g / O F L         ÿf f                     "       $ % & ' / 1 2 7 : D E F G H I J K L N O P Q R S U V W X \       ÿÿ 
 endstream
 endobj
-45 0 obj
+47 0 obj
 << /Ascent 1068
 /CapHeight 1462
 /Descent -292
 /Flags 6
 /FontBBox [-555 -250 1306 1058]
-/FontFile2 44 0 R
+/FontFile2 46 0 R
 /FontName /6f9bc7+NotoSerif-Bold
 /ItalicAngle 0
 /StemV 0
@@ -2649,7 +2733,7 @@ endobj
 /XHeight 1098
 >>
 endobj
-46 0 obj
+48 0 obj
 << /Length 533
 >>
 stream
@@ -2688,10 +2772,10 @@ end
 end
 endstream
 endobj
-47 0 obj
+49 0 obj
 [259 0 0 0 0 0 0 0 399 399 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 304 0 0 0 0 0 0 752 671 667 767 0 0 0 0 0 0 0 653 0 788 787 0 0 0 0 652 0 0 1066 0 0 0 0 0 0 0 0 0 599 648 526 648 570 407 560 666 352 0 636 352 985 666 612 645 0 522 487 404 666 0 0 0 579]
 endobj
-48 0 obj
+50 0 obj
 << /Length 14804
 /Length1 14804
 >>
@@ -2813,13 +2897,13 @@ V
  \  	  >v  	  <´  	 –ð  	  4†Copyright 2012 Google Inc. All Rights Reserved.Noto SerifRegularMonotype Imaging - Noto SerifNoto SerifVersion 1.061ab78a+NotoSerifNoto is a trademark of Google Inc.Monotype Imaging Inc.Monotype Design TeamData hinted. Designed by Monotype design team.http://www.google.com/get/noto/http://www.monotype.com/studioThis Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.http://scripts.sil.org/OFL C o p y r i g h t   2 0 1 2   G o o g l e   I n c .   A l l   R i g h t s   R e s e r v e d . N o t o   S e r i f R e g u l a r M o n o t y p e   I m a g i n g   -   N o t o   S e r i f N o t o   S e r i f V e r s i o n   1 . 0 6 N o t o   i s   a   t r a d e m a r k   o f   G o o g l e   I n c . M o n o t y p e   I m a g i n g   I n c . M o n o t y p e   D e s i g n   T e a m D a t a   h i n t e d .   D e s i g n e d   b y   M o n o t y p e   d e s i g n   t e a m . h t t p : / / w w w . g o o g l e . c o m / g e t / n o t o / h t t p : / / w w w . m o n o t y p e . c o m / s t u d i o T h i s   F o n t   S o f t w a r e   i s   l i c e n s e d   u n d e r   t h e   S I L   O p e n   F o n t   L i c e n s e ,   V e r s i o n   1 . 1 .   T h i s   F o n t   S o f t w a r e   i s   d i s t r i b u t e d   o n   a n   " A S   I S "   B A S I S ,   W I T H O U T   W A R R A N T I E S   O R   C O N D I T I O N S   O F   A N Y   K I N D ,   e i t h e r   e x p r e s s   o r   i m p l i e d .   S e e   t h e   S I L   O p e n   F o n t   L i c e n s e   f o r   t h e   s p e c i f i c   l a n g u a g e ,   p e r m i s s i o n s   a n d   l i m i t a t i o n s   g o v e r n i n g   y o u r   u s e   o f   t h i s   F o n t   S o f t w a r e . h t t p : / / s c r i p t s . s i l . o r g / O F L       ÿf f                     <              $ % & ' ) * + , - / 0 1 2 3 5 6 7 8 : D E F G H I J K L M N O P Q R S T U V W X Y Z [ \ ] ‡ ²uni00A0       ÿÿ 
 endstream
 endobj
-49 0 obj
+51 0 obj
 << /Ascent 1068
 /CapHeight 1462
 /Descent -292
 /Flags 6
 /FontBBox [-518 -250 1246 1047]
-/FontFile2 48 0 R
+/FontFile2 50 0 R
 /FontName /1ab78a+NotoSerif
 /ItalicAngle 0
 /StemV 0
@@ -2827,7 +2911,7 @@ endobj
 /XHeight 1098
 >>
 endobj
-50 0 obj
+52 0 obj
 << /Length 567
 >>
 stream
@@ -2868,10 +2952,10 @@ end
 end
 endstream
 endobj
-51 0 obj
+53 0 obj
 [259 0 0 0 0 0 0 0 346 346 0 0 250 310 250 0 0 559 559 559 0 0 0 0 0 0 286 286 0 0 0 0 0 705 653 613 727 0 589 713 792 367 356 0 623 937 763 742 604 0 655 543 612 716 0 1046 0 0 0 0 0 0 0 0 0 562 613 492 613 535 369 538 634 319 299 584 310 944 645 577 613 613 471 451 352 634 579 861 578 564 511 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 361 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 259 0 0 0 0 0 500]
 endobj
-52 0 obj
+54 0 obj
 << /Length 6608
 /Length1 6608
 >>
@@ -2897,13 +2981,13 @@ arrowright
 openbullet     ÿÿ 
 endstream
 endobj
-53 0 obj
+55 0 obj
 << /Ascent 1068
 /CapHeight 1462
 /Descent -292
 /Flags 6
 /FontBBox [-518 -250 1246 1047]
-/FontFile2 52 0 R
+/FontFile2 54 0 R
 /FontName /2f201e+NotoSerif
 /ItalicAngle 0
 /StemV 0
@@ -2911,7 +2995,7 @@ endobj
 /XHeight 1098
 >>
 endobj
-54 0 obj
+56 0 obj
 << /Length 382
 >>
 stream
@@ -2937,10 +3021,10 @@ end
 end
 endstream
 endobj
-55 0 obj
+57 0 obj
 [259 1000 354]
 endobj
-56 0 obj
+58 0 obj
 << /Length 6112
 /Length1 6112
 >>
@@ -2956,13 +3040,13 @@ C6B(>þJ¶     <ÿ®    526=#"4632327&#"}hw-0ÃinSH¥{q8%$%BCæ@g
 AU*>¾    Kÿö©   3#"&53327WRH]kNP,=0#þ(Hbhþ˜>,  2  Â   733#3ûsR–d–VFÂýø     7  ½   373#'##3ûlT‘‘ZjjV‘‘X6ÒþüþüÒÒ   -ÿ$Ñ   %33#73 zUðSN¯Qnšýæþ     2 ¹Â•   '&/.5767Âr+#}r+#•Tc%)<lTc%)<   &        "          "        (       " /        Q        W        e        |       Ò –       h       n  	   Du  	  ¹  	  Å  	  DÓ  	    	  #  	  4?  	 ¤s  	    	  #    º1    ë    ÷Copyright(c) 2019 M+ FONTS PROJECTM+ 1mnRegularFontForge 2.0 : M+ 1mn : 23-4-2019M+ 1mnVersion 1.063a8f1ac0+mplus1mn-regularhttp://mplus-fonts.osdn.jpThis font is free software. Unlimited permission is granted to use, copy, and distribute it, with or without modification, either commercially or noncommercially. THIS FONT IS PROVIDED "AS IS" WITHOUT WARRANTY.M+ 1mnregular C o p y r i g h t ( c )   2 0 1 9   M +   F O N T S   P R O J E C T M +   1 m n R e g u l a r F o n t F o r g e   2 . 0   :   M +   1 m n   :   2 3 - 4 - 2 0 1 9 M +   1 m n V e r s i o n   1 . 0 6 3 a h t t p : / / m p l u s - f o n t s . o s d n . j p T h i s   f o n t   i s   f r e e   s o f t w a r e .   U n l i m i t e d   p e r m i s s i o n   i s   g r a n t e d   t o   u s e ,   c o p y ,   a n d   d i s t r i b u t e   i t ,   w i t h   o r   w i t h o u t   m o d i f i c a t i o n ,   e i t h e r   c o m m e r c i a l l y   o r   n o n c o m m e r c i a l l y .   T H I S   F O N T   I S   P R O V I D E D   " A S   I S "   W I T H O U T   W A R R A N T Y . M +   1 m n r e g u l a r0S0n0Õ0©0ó0È0o0Õ0ê0üÿêu10jÿ	0½0Õ0È0¦0¨0¢0g0Y00B0‰0†0‹e9Y	0ng	q!0k•¢00‰0Z00~0_UFimv„0jR)u(0g0B0c0f0‚0êu10k0TR)u(0‰ˆý0Q‘M^0Y0‹0S0h0L0g0M0~0Y0L0Qh0fq!OÝŠ<0h0U0[0f0D0_0`0M0~0Y0 M +   1 m n r e g u l a r        ÿƒ 2                     -         # $ % ' ( + , / 0 3 5 7 8 D E F G H I J K L M N O P Q R S T U V W X Y [ \ a   ÿÿ 
 endstream
 endobj
-57 0 obj
+59 0 obj
 << /Ascent 860
 /CapHeight 860
 /Descent -140
 /Flags 4
 /FontBBox [0 -270 1000 1025]
-/FontFile2 56 0 R
+/FontFile2 58 0 R
 /FontName /8f1ac0+mplus1mn-regular
 /ItalicAngle 0
 /StemV 0
@@ -2970,7 +3054,7 @@ endobj
 /XHeight 0
 >>
 endobj
-58 0 obj
+60 0 obj
 << /Length 563
 >>
 stream
@@ -3011,76 +3095,78 @@ end
 end
 endstream
 endobj
-59 0 obj
+61 0 obj
 [500 0 0 0 0 0 0 0 0 0 500 0 0 500 500 500 0 0 0 0 0 0 0 0 0 0 500 0 0 0 0 0 500 500 500 0 500 500 0 0 500 500 0 0 500 500 0 0 500 0 500 0 500 500 0 0 0 0 0 0 0 0 0 0 0 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 500 0 500 500 0 0 0 0 500]
 endobj
 xref
-0 60
+0 62
 0000000000 65535 f 
 0000000015 00000 n 
 0000000229 00000 n 
 0000000431 00000 n 
-0000000495 00000 n 
-0000000546 00000 n 
-0000000818 00000 n 
-0000014067 00000 n 
-0000014512 00000 n 
-0000014681 00000 n 
-0000014723 00000 n 
-0000014772 00000 n 
-0000014992 00000 n 
-0000015157 00000 n 
-0000015203 00000 n 
-0000015367 00000 n 
-0000015539 00000 n 
-0000015585 00000 n 
-0000030920 00000 n 
-0000031287 00000 n 
-0000031331 00000 n 
-0000031375 00000 n 
-0000031419 00000 n 
-0000031549 00000 n 
-0000031681 00000 n 
-0000031814 00000 n 
-0000031948 00000 n 
-0000032095 00000 n 
-0000032242 00000 n 
-0000032380 00000 n 
-0000032518 00000 n 
-0000032634 00000 n 
-0000032753 00000 n 
-0000032827 00000 n 
-0000033073 00000 n 
-0000033260 00000 n 
-0000033454 00000 n 
-0000033660 00000 n 
-0000033924 00000 n 
-0000034140 00000 n 
-0000034267 00000 n 
-0000034327 00000 n 
-0000034370 00000 n 
-0000034643 00000 n 
-0000034916 00000 n 
-0000046413 00000 n 
-0000046630 00000 n 
-0000047215 00000 n 
-0000047480 00000 n 
-0000062353 00000 n 
-0000062565 00000 n 
-0000063184 00000 n 
-0000063675 00000 n 
-0000070350 00000 n 
-0000070562 00000 n 
-0000070996 00000 n 
-0000071027 00000 n 
-0000077206 00000 n 
-0000077417 00000 n 
-0000078032 00000 n 
+0000000502 00000 n 
+0000000553 00000 n 
+0000000825 00000 n 
+0000014074 00000 n 
+0000014519 00000 n 
+0000014688 00000 n 
+0000014730 00000 n 
+0000014779 00000 n 
+0000014999 00000 n 
+0000015164 00000 n 
+0000015210 00000 n 
+0000015374 00000 n 
+0000015546 00000 n 
+0000015592 00000 n 
+0000031197 00000 n 
+0000031564 00000 n 
+0000031608 00000 n 
+0000031652 00000 n 
+0000031696 00000 n 
+0000032141 00000 n 
+0000032470 00000 n 
+0000032600 00000 n 
+0000032732 00000 n 
+0000032865 00000 n 
+0000032999 00000 n 
+0000033146 00000 n 
+0000033293 00000 n 
+0000033431 00000 n 
+0000033569 00000 n 
+0000033685 00000 n 
+0000033804 00000 n 
+0000033878 00000 n 
+0000034124 00000 n 
+0000034311 00000 n 
+0000034505 00000 n 
+0000034711 00000 n 
+0000034975 00000 n 
+0000035191 00000 n 
+0000035318 00000 n 
+0000035393 00000 n 
+0000035436 00000 n 
+0000035709 00000 n 
+0000035982 00000 n 
+0000047479 00000 n 
+0000047696 00000 n 
+0000048281 00000 n 
+0000048546 00000 n 
+0000063419 00000 n 
+0000063631 00000 n 
+0000064250 00000 n 
+0000064741 00000 n 
+0000071416 00000 n 
+0000071628 00000 n 
+0000072062 00000 n 
+0000072093 00000 n 
+0000078272 00000 n 
+0000078483 00000 n 
+0000079098 00000 n 
 trailer
 << /Info 1 0 R
 /Root 2 0 R
-/Size 60
+/Size 62
 >>
 startxref
-78328
+79394
 %%EOF

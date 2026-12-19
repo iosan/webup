@@ -38,7 +38,7 @@ diagrams: $(DIAGRAM_PNGS)
 $(DIAGRAMS_OUT_DIR)/%.png: $(DIAGRAMS_SRC_DIR)/%.mmd $(MMDC_CONFIG)
 	@mkdir -p $(DIAGRAMS_OUT_DIR)
 	@echo "[Mermaid] Rendering $< -> $@"
-	@$(MMDC) -q -w 1600 -s 2 -b white -c $(MMDC_CONFIG) -p $(MMDC_PUPPETEER) -i $< -o $@
+	@$(MMDC) -q -s 2 -b white -c $(MMDC_CONFIG) -p $(MMDC_PUPPETEER) -i $< -o $@
 
 # Build PDFs for all AsciiDoc files (except docs/README.adoc)
 pdfs: $(PDFS)
@@ -53,7 +53,7 @@ docker-diagrams:
 	@echo "[Docker/Mermaid] Rendering diagrams to $(DIAGRAMS_OUT_DIR)"
 	@for f in $(notdir $(basename $(MMD_SOURCES))); do \
 	  docker run --rm -u "$$(id -u):$$(id -g)" -v "$$PWD/$(DOCS_DIR):/data" ghcr.io/mermaid-js/mermaid-cli/mermaid-cli \
-	    -q -w 1600 -s 2 -b white -c diagrams/mermaid-config.json -i diagrams/$$f.mmd -o images/$$f.png || exit 1; \
+	    -q -s 2 -b white -c diagrams/mermaid-config.json -i diagrams/$$f.mmd -o images/$$f.png || exit 1; \
 	done
 
 # Optional: Build PDFs using Docker Asciidoctor image

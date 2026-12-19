@@ -60,6 +60,7 @@ Requires Docker. From the project root:
 - The docs include `:imagesdir:` declarations where needed. If adding new docs, consider setting `:imagesdir: images` at the top to ensure image paths resolve in both HTML and PDF.
 - Colors and fonts of all diagrams are set in `docs/diagrams/mermaid-config.json`.
 - The Mermaid CLI renders with a headless Chrome. `docs/diagrams/puppeteer-config.json` starts it without its sandbox, because Ubuntu blocks the sandbox for normal users. Only render diagrams you trust.
+- Mermaid CLI 11 (snap) and 12 (npm) both work. Lines and shadows look slightly different.
 - GitHub shows `.mmd` files as diagrams, so you can preview them without any tools.
 - PDF rendering supports tables of contents and font icons by default; customize flags in the Makefile if needed.
 - To validate without deploying, use the Makefile targets (they need network access):
