@@ -5,6 +5,48 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.2] - 2026-12-19
+
+### Added
+- Photo header on the homepage with links to the projects and the contact page
+- Captions on the gallery prints
+- Paper sheet with photo print and previous/next links on the project pages
+- Photo prints on the About and Contact pages
+- Copper accent colors (`--color-accent`, `--color-accent-light`), also for all alternative themes
+- Variables `--content-width`, `--text-width`, `--nav-height`, `--radius` and `--font-heading`
+- Skip link to the main content
+- New brand logo: `logo.png` (128x128px, transparent) generated from the 2048px master `logo_01.png`
+- `favicon.ico` with 16x16, 32x32 and 48x48px sizes, generated from the same master
+- Descriptive alt text for the gallery images on the homepage
+- Dummy text sections on the homepage and on project pages 2 and 4
+
+### Changed
+- Redesigned layout with centered content, fluid typography and system fonts
+- Page titles are now the `<h1>` of each page
+- Navigation is sticky, right-aligned and has 44px high menu items
+- Body text stays at 16px on phones, gallery prints use the full width
+- Gallery images load lazily
+- `--logo-size` now controls the logo in the navigation bar
+- Replaced the SVG layout mock-ups in the docs with screenshots
+- Replaced the gallery and project page watermark images with `metal_01.jpeg` to `metal_05.jpeg`
+- All pages now use the new logo and favicon
+- Smoother hover animations for the navigation, Projects dropdown and gallery images
+- Hover animations are disabled when the user prefers reduced motion
+- Corrected the "Changing Logo" instructions in `docs/index.adoc`
+- Updated documentation, diagrams and PDFs to version 0.5.2
+
+### Fixed
+- Projects dropdown jumped to a horizontal layout while fading out
+- Dropdown entries were hard to read on hover (white text on light gray)
+- Gallery images could flicker when the pointer was near a corner
+- W3C badges in the footer did not work: `noreferrer` hid the page address from the validators, and the HTML link used an unsupported address
+
+### Removed
+- Variable `--logo-position-left` and class `.sr-only` (no longer used)
+- Release notes of version 0.5.1
+- Workflow `static.yml`, which published the whole repository in addition to `deploy.yml`
+- Old images `metal1.jpg` to `metal5.jpg`, `gear.png` and `gear.ico`
+
 ## [0.5.1] - 2025-11-13
 
 ### Added
@@ -106,6 +148,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - All HTML pages include proper meta tags for SEO and accessibility
 - Three pages (about.html, contact.html, impressum.html) excluded from search engines
 
+[0.5.2]: https://github.com/iosan/webup/releases/tag/v0.5.2
 [0.5.1]: https://github.com/iosan/webup/releases/tag/v0.5.1
 [0.5.0]: https://github.com/iosan/webup/releases/tag/v0.5.0
 [0.1.0]: https://github.com/iosan/webup/releases/tag/v0.1.0

@@ -45,13 +45,13 @@ package "html/" as html {
     }
     
     package "images/" as images {
-        file "gear.ico" as favicon
-        file "gear.png" as logo
-        file "metal1.jpg" as metal1
-        file "metal2.jpg" as metal2
-        file "metal3.jpg" as metal3
-        file "metal4.jpg" as metal4
-        file "metal5.jpg" as metal5
+        file "favicon.ico" as favicon
+        file "logo.png" as logo
+        file "metal_01.jpeg" as metal1
+        file "metal_02.jpeg" as metal2
+        file "metal_03.jpeg" as metal3
+        file "metal_04.jpeg" as metal4
+        file "metal_05.jpeg" as metal5
     }
     
     file "robots.txt" as robots

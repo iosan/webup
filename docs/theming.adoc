@@ -1,6 +1,6 @@
 = CSS Theming Guide
 iosan
-v0.5.1, 2025-11-13
+v0.5.2, 2026-12-19
 :toc: left
 :toclevels: 2
 :sectnums:
@@ -26,13 +26,15 @@ All theme variables are defined in the `:root` selector at the top of `css/style
 ----
 :root {
     /* Color Palette */
-    --color-primary: #3d2f21;           /* Dark sepia for header/footer */
-    --color-primary-light: #ddd;        /* Light color for hover states */
+    --color-primary: #3d2f21;           /* Dark sepia for navigation, hero and footer */
+    --color-primary-light: #ddd;        /* Light color for hover states and lines */
+    --color-accent: #8a5522;            /* Copper for links and details on light areas */
+    --color-accent-light: #d9a468;      /* Light copper for buttons and details on dark areas */
     --color-background: #f4f4f4;        /* Light gray background */
     --color-background-overlay: rgba(244, 244, 244, 0.85); /* Watermark overlay */
     --color-text-dark: #333;            /* Dark text color */
-    --color-text-medium: #666;          /* Medium text color */
-    --color-white: white;               /* Pure white */
+    --color-text-medium: #595959;       /* Medium text color */
+    --color-white: white;               /* Paper and text on dark areas */
 }
 ----
 
@@ -49,14 +51,19 @@ All theme variables are defined in the `:root` selector at the top of `css/style
 }
 ----
 
-=== Logo Settings
+=== Layout and Logo Settings
 
 [source,css]
 ----
 :root {
+    /* Layout */
+    --content-width: 1160px;
+    --text-width: 68ch;
+    --nav-height: 64px;         /* 56px on tablet and mobile */
+    --radius: 4px;
+
     /* Logo */
-    --logo-size: 80px;
-    --logo-position-left: 20px;
+    --logo-size: 40px;          /* 34px on tablet and mobile */
 }
 ----
 
@@ -66,11 +73,11 @@ All theme variables are defined in the `:root` selector at the top of `css/style
 ----
 :root {
     /* Gallery */
-    --gallery-gap: 40px;
-    --image-size: 250px;
-    --image-padding: 15px;
-    --image-rotation-small: 3deg;
-    --image-rotation-large: 6deg;
+    --gallery-gap: 48px;
+    --image-size: 280px;
+    --image-padding: 14px;
+    --image-rotation-small: 2deg;
+    --image-rotation-large: 4deg;
 }
 ----
 
@@ -80,8 +87,8 @@ All theme variables are defined in the `:root` selector at the top of `css/style
 ----
 :root {
     /* Shadows */
-    --shadow-paper: 0 10px 30px rgba(0, 0, 0, 0.3), 0 1px 8px rgba(0, 0, 0, 0.2);
-    --shadow-paper-hover: 0 15px 40px rgba(0, 0, 0, 0.4), 0 2px 10px rgba(0, 0, 0, 0.3);
+    --shadow-paper: 0 10px 30px rgba(0, 0, 0, 0.18), 0 1px 4px rgba(0, 0, 0, 0.16);
+    --shadow-paper-hover: 0 22px 48px rgba(0, 0, 0, 0.28), 0 2px 8px rgba(0, 0, 0, 0.18);
 }
 ----
 
@@ -92,14 +99,20 @@ All theme variables are defined in the `:root` selector at the top of `css/style
 :root {
     /* Transitions */
     --transition-fast: 0.3s ease;
+    --transition-smooth: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     
     /* Typography */
-    --font-family: Arial, sans-serif;
-    --line-height-text: 1.6;
+    --font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-heading: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium", "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
+    --line-height-text: 1.7;
 }
 ----
 
+Only fonts that are already installed on the visitor's device are used. Nothing is loaded from other servers, which keeps the site fast and privacy friendly. Headings therefore look slightly different on each operating system.
+
 == Pre-Made Themes
+
+Every theme sets its own accent colors. If you leave them out, the copper accents of the default theme are used.
 
 === Theme 1: Blue Industrial
 
@@ -110,6 +123,8 @@ Professional blue theme for tech-oriented companies.
 :root {
     --color-primary: #1a3a52;           /* Dark blue */
     --color-primary-light: #85b3d1;     /* Light blue */
+    --color-accent: #1f6391;
+    --color-accent-light: #85b3d1;
     --color-background: #f0f4f8;        /* Light blue-gray */
     --color-background-overlay: rgba(240, 244, 248, 0.85);
     --color-text-dark: #1a2b3c;
@@ -125,6 +140,8 @@ Clean, neutral gray theme for versatile use.
 :root {
     --color-primary: #2c3e50;           /* Dark gray-blue */
     --color-primary-light: #bdc3c7;     /* Light gray */
+    --color-accent: #4a6278;
+    --color-accent-light: #bdc3c7;
     --color-background: #ecf0f1;        /* Very light gray */
     --color-background-overlay: rgba(236, 240, 241, 0.85);
     --color-text-dark: #2c3e50;
@@ -140,6 +157,8 @@ Natural green theme for sustainable/eco companies.
 :root {
     --color-primary: #1e3a1a;           /* Forest green */
     --color-primary-light: #a8d5ba;     /* Mint green */
+    --color-accent: #2f6b3a;
+    --color-accent-light: #a8d5ba;
     --color-background: #f1f8f4;        /* Very light green */
     --color-background-overlay: rgba(241, 248, 244, 0.85);
     --color-text-dark: #1e3a1a;
@@ -155,6 +174,8 @@ Bold orange theme for energy and construction.
 :root {
     --color-primary: #d35400;           /* Dark orange */
     --color-primary-light: #f39c12;     /* Light orange */
+    --color-accent: #a84300;
+    --color-accent-light: #ffd9a8;
     --color-background: #fef5e7;        /* Cream */
     --color-background-overlay: rgba(254, 245, 231, 0.85);
     --color-text-dark: #7d3c00;
@@ -170,6 +191,8 @@ Corporate navy blue for finance/consulting.
 :root {
     --color-primary: #001f3f;           /* Navy blue */
     --color-primary-light: #7fdbff;     /* Sky blue */
+    --color-accent: #00568f;
+    --color-accent-light: #7fdbff;
     --color-background: #f4f7f9;        /* Light blue-white */
     --color-background-overlay: rgba(244, 247, 249, 0.85);
     --color-text-dark: #001f3f;
@@ -197,6 +220,8 @@ Create a separate CSS file for easy theme switching:
 :root {
     --color-primary: #1a3a52;
     --color-primary-light: #85b3d1;
+    --color-accent: #1f6391;
+    --color-accent-light: #85b3d1;
     --color-background: #f0f4f8;
     --color-background-overlay: rgba(240, 244, 248, 0.85);
 }
@@ -258,8 +283,8 @@ Increase logo prominence:
 [source,css]
 ----
 :root {
-    --logo-size: 120px;             /* Increased from 80px */
-    --logo-position-left: 30px;     /* Adjust position if needed */
+    --logo-size: 48px;              /* Increased from 40px */
+    --nav-height: 72px;             /* Increased from 64px */
 }
 ----
 
@@ -270,9 +295,9 @@ Create a tighter gallery with larger images:
 [source,css]
 ----
 :root {
-    --gallery-gap: 30px;            /* Reduced from 40px */
-    --image-size: 300px;            /* Increased from 250px */
-    --image-padding: 20px;          /* Increased from 15px */
+    --gallery-gap: 30px;            /* Reduced from 48px */
+    --image-size: 320px;            /* Increased from 280px */
+    --image-padding: 20px;          /* Increased from 14px */
 }
 ----
 
@@ -283,8 +308,8 @@ More dramatic paper effect:
 [source,css]
 ----
 :root {
-    --image-rotation-small: 5deg;   /* Increased from 3deg */
-    --image-rotation-large: 10deg;  /* Increased from 6deg */
+    --image-rotation-small: 4deg;   /* Increased from 2deg */
+    --image-rotation-large: 8deg;   /* Increased from 4deg */
 }
 ----
 
@@ -296,7 +321,7 @@ Use a different font and spacing:
 ----
 :root {
     --font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    --line-height-text: 1.8;        /* Increased from 1.6 */
+    --line-height-text: 1.8;        /* Increased from 1.7 */
 }
 ----
 
@@ -325,8 +350,8 @@ Example contrast check:
 [source,css]
 ----
 /* Good contrast */
---color-text-dark: #333;        /* On #f4f4f4 background = 9.7:1 ✓ */
---color-text-medium: #666;      /* On #f4f4f4 background = 5.7:1 ✓ */
+--color-text-dark: #333;        /* On #f4f4f4 background = 11.49:1 ✓ */
+--color-text-medium: #595959;   /* On #f4f4f4 background = 6.37:1 ✓ */
 
 /* Poor contrast - avoid */
 --color-text-light: #ddd;       /* On #f4f4f4 background = 1.2:1 ✗ */
@@ -351,8 +376,8 @@ Adjust variables for different screen sizes:
 /* Mobile adjustments */
 @media (max-width: 768px) {
     :root {
-        --spacing-lg: 60px;         /* Reduce left margin */
-        --logo-size: 60px;          /* Smaller logo */
+        --spacing-lg: 60px;         /* Less space between sections */
+        --logo-size: 30px;          /* Smaller logo */
         --image-size: 200px;        /* Smaller gallery images */
         --gallery-gap: 20px;        /* Tighter spacing */
     }
@@ -362,7 +387,8 @@ Adjust variables for different screen sizes:
 @media (min-width: 1920px) {
     :root {
         --spacing-lg: 150px;        /* More breathing room */
-        --image-size: 300px;        /* Larger gallery images */
+        --content-width: 1400px;    /* Wider content */
+        --image-size: 340px;        /* Larger gallery images */
         --gallery-gap: 60px;        /* More space */
     }
 }
@@ -419,5 +445,5 @@ Adjust variables for different screen sizes:
 
 ---
 
-*Last Updated:* November 6, 2025 +
-*Version:* 0.5.1
+*Last Updated:* December 19, 2026 +
+*Version:* 0.5.2

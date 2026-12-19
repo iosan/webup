@@ -9,8 +9,8 @@ toc::[]
 [cols="1,2"]
 |===
 |Project |WebUp Industrial Engineering
-|Version |0.5.1
-|Date |November 6, 2025
+|Version |0.5.2
+|Date |December 19, 2026
 |Author |iosan
 |License |MIT License
 |Repository |https://github.com/iosan/webup
@@ -40,9 +40,11 @@ webup/
 ----
 --color-primary: #3d2f21;
 --color-primary-light: #ddd;
+--color-accent: #8a5522;
+--color-accent-light: #d9a468;
 --color-background: #f4f4f4;
 --color-text-dark: #333;
---color-text-medium: #666;
+--color-text-medium: #595959;
 --color-white: white;
 ----
 
@@ -56,15 +58,18 @@ webup/
 --spacing-lg: 100px;
 ----
 
-=== Logo & Gallery
+=== Layout, Logo & Gallery
 
 [source,css]
 ----
---gallery-gap: 40px;         # 30px tablet, 20px mobile
---image-size: 250px;         # 180px tablet, 140px mobile
---image-padding: 15px;       # 10px tablet, 8px mobile
---image-rotation-small: 3deg;
---image-rotation-large: 6deg;
+--content-width: 1160px;
+--nav-height: 64px;          /* 56px tablet and mobile */
+--logo-size: 40px;           /* 34px tablet and mobile */
+--gallery-gap: 48px;         /* 36px tablet, 28px mobile */
+--image-size: 280px;         /* 240px tablet, full width mobile */
+--image-padding: 14px;
+--image-rotation-small: 2deg; /* no rotation on mobile */
+--image-rotation-large: 4deg;
 ----
 
 === Responsive Breakpoints
@@ -80,28 +85,30 @@ webup/
 
 == Navigation Structure
 
-=== Fixed Top Navigation
+=== Sticky Top Navigation
 
 [source,html]
 ----
 <nav class="top-nav" aria-label="Main navigation">
-    <div class="logo">
-        <a href="index.html">
-            <img src="images/gear.png" alt="WebUp Logo">
-        </a>
+    <div class="container">
+        <div class="logo">
+            <a href="index.html" aria-label="WebUp Home">
+                <img src="images/logo.png" alt="" width="128" height="128">
+                <span>WebUp</span>
+            </a>
+        </div>
+        <ul>
+            <li><a href="index.html" class="nav-button" aria-current="page">Home</a></li>
+            <!-- ... About, Contact ... -->
+            <li class="dropdown">
+                <button type="button" class="nav-button dropdown-toggle" aria-haspopup="true">Projects ▾</button>
+                <ul class="dropdown-menu">
+                    <li><a href="image1.html">Project 1</a></li>
+                    <!-- ... more projects ... -->
+                </ul>
+            </li>
+        </ul>
     </div>
-    <ul>
-        <li><a href="index.html" class="nav-button" aria-current="page">Home</a></li>
-        <li><a href="about.html" class="nav-button">About</a></li>
-        <li><a href="contact.html" class="nav-button">Contact</a></li>
-        <li class="dropdown">
-            <button class="nav-button dropdown-toggle">Projects ▾</button>
-            <ul class="dropdown-menu">
-                <li><a href="image1.html">Project 1</a></li>
-                <!-- ... more projects ... -->
-            </ul>
-        </li>
-    </ul>
 </nav>
 ----
 
@@ -112,10 +119,10 @@ webup/
 |Class |Purpose
 
 |`.top-nav`
-|Fixed navigation bar container
+|Navigation bar container (sticky)
 
 |`.nav-button`
-|Button-style menu items
+|Menu items with copper underline on hover and on the active page
 
 |`.dropdown`
 |Dropdown menu container
@@ -133,35 +140,45 @@ webup/
 |===
 |Element |Desktop |Tablet (≤768px) |Mobile (≤480px)
 
-|Logo Size
-|32px
-|28px
-|24px
+|Navigation height
+|64px
+|56px
+|56px
 
-|Header Margin
+|Logo
+|40px with name
+|34px with name
+|34px without name
+
+|Gallery images
+|280px
+|240px
+|Full width, up to 340px
+
+|Gallery gap
 |48px
-|40px
-|32px
+|36px
+|28px
 
-|Gallery Images
-|250px
-|180px
-|140px
+|Print rotation
+|2° and 4°
+|2° and 4°
+|None
 
-|Image Padding
-|15px
-|10px
-|8px
+|Menu item height
+|44px
+|44px
+|44px
 
-|Nav Button
-|8/16px
-|6/12px
-|5/8px
+|Homepage title
+|Up to 84px
+|About 64px
+|About 42px
 
-|H1 Size
-|default
-|1.5rem
-|1.2rem
+|Body text
+|16px
+|16px
+|16px
 |===
 
 == Quick Theme Examples
@@ -172,6 +189,8 @@ webup/
 :root {
     --color-primary: #1a3a52;
     --color-primary-light: #85b3d1;
+    --color-accent: #1f6391;
+    --color-accent-light: #85b3d1;
     --color-background: #f0f4f8;
 }
 ----
@@ -182,6 +201,8 @@ webup/
 :root {
     --color-primary: #2c3e50;
     --color-primary-light: #bdc3c7;
+    --color-accent: #4a6278;
+    --color-accent-light: #bdc3c7;
     --color-background: #ecf0f1;
 }
 ----
@@ -192,6 +213,8 @@ webup/
 :root {
     --color-primary: #1e3a1a;
     --color-primary-light: #a8d5ba;
+    --color-accent: #2f6b3a;
+    --color-accent-light: #a8d5ba;
     --color-background: #f1f8f4;
 }
 ----
@@ -219,8 +242,8 @@ cd html && npx http-server -p 8000
 === Replace Images
 
 . Add images to `html/images/`
-. Name: `metal1.jpg` through `metal5.jpg`
-. Recommended size: 250x250px or larger
+. Name: `metal_01.jpeg` through `metal_05.jpeg`
+. Recommended size: 1200px wide or larger, compressed for the web
 . Ensure proper licensing
 
 === Add New Page
@@ -257,7 +280,7 @@ engineering, fabrication, cnc
 |✗ No (noindex)
 
 |contact.html
-|Contact form
+|Contact information
 |✗ No (noindex)
 
 |impressum.html
@@ -338,11 +361,11 @@ Build command: (none)
 |humans.txt
 |Credits and project info
 
-|gear.ico
+|favicon.ico
 |Browser favicon
 
-|gear.png
-|Site logo (80x80px)
+|logo.png
+|Site logo (128x128px)
 
 |style.css
 |Main stylesheet with variables
@@ -357,6 +380,24 @@ Build command: (none)
 |.content
 |Main content area
 
+|.container
+|Centers content, maximum width 1160px
+
+|.hero, .hero-home
+|Page header, homepage header with photo
+
+|.button, .button-outline
+|Call-to-action links
+
+|.split, .with-print
+|Two-column layouts
+
+|.sheet
+|Paper sheet on project and legal pages
+
+|.pager
+|Previous / next links
+
 |.image-gallery
 |Gallery container
 
@@ -364,10 +405,10 @@ Build command: (none)
 |Individual image wrapper
 
 |.rotate-left
-|Rotate -6deg
+|Rotate -4deg
 
 |.rotate-right
-|Rotate +6deg
+|Rotate +4deg
 
 |.content-with-watermark
 |Background image overlay
@@ -382,7 +423,7 @@ Build command: (none)
 <meta name="author" content="iosan">
 <meta name="description" content="Your description">
 <meta name="keywords" content="metal, steel, industrial, machinery, engineering, fabrication, cnc">
-<link rel="icon" type="image/x-icon" href="images/gear.ico">
+<link rel="icon" type="image/x-icon" href="images/favicon.ico">
 ----
 
 == Documentation Files
@@ -417,14 +458,14 @@ Build command: (none)
 
 * Repository: https://github.com/iosan/webup
 * Issues: https://github.com/iosan/webup/issues
-* Branch: v0.5.1
+* Branch: v0.5.2
 * License: MIT
 
 == Image Licensing Warning
 
 [WARNING]
 ====
-Current images (metal1-5.jpg, gear.png, gear.ico) are placeholders.
+Current images (metal_01-05.jpeg, logo.png, favicon.ico) are placeholders.
 
 *MUST be replaced before commercial use* with:
 
@@ -437,6 +478,6 @@ Document all image sources and licenses!
 
 ---
 
-*WebUp Industrial Engineering v0.5.1* +
+*WebUp Industrial Engineering v0.5.2* +
 *Copyright © 2025 iosan* +
-*Last Updated: November 6, 2025*
+*Last Updated: December 19, 2026*

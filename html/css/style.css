@@ -4,41 +4,50 @@
 
 :root {
     /* Color Palette */
-    --color-primary: #3d2f21;           /* Dark sepia for header/footer */
-    --color-primary-light: #ddd;        /* Light color for hover states */
+    --color-primary: #3d2f21;           /* Dark sepia for navigation, hero and footer */
+    --color-primary-light: #ddd;        /* Light color for hover states and lines */
+    --color-accent: #8a5522;            /* Copper for links and details on light areas */
+    --color-accent-light: #d9a468;      /* Light copper for buttons and details on dark areas */
     --color-background: #f4f4f4;        /* Light gray background */
     --color-background-overlay: rgba(244, 244, 244, 0.85); /* Watermark overlay */
     --color-text-dark: #333;            /* Dark text color */
-    --color-text-medium: #666;          /* Medium text color */
-    --color-white: white;               /* Pure white */
-    
+    --color-text-medium: #595959;       /* Medium text color */
+    --color-white: white;               /* Paper and text on dark areas */
+
     /* Spacing */
     --spacing-xs: 15px;
     --spacing-sm: 20px;
     --spacing-md: 40px;
     --spacing-lg: 100px;
-    
+
+    /* Layout */
+    --content-width: 1160px;            /* Maximum width of the page content */
+    --text-width: 68ch;                 /* Maximum line length for reading */
+    --nav-height: 64px;
+    --radius: 4px;
+
     /* Logo */
-    --logo-size: 80px;
-    --logo-position-left: 20px;
-    
+    --logo-size: 40px;
+
     /* Gallery */
-    --gallery-gap: 40px;
-    --image-size: 250px;
-    --image-padding: 15px;
-    --image-rotation-small: 3deg;
-    --image-rotation-large: 6deg;
-    
+    --gallery-gap: 48px;
+    --image-size: 280px;
+    --image-padding: 14px;
+    --image-rotation-small: 2deg;
+    --image-rotation-large: 4deg;
+
     /* Shadows */
-    --shadow-paper: 0 10px 30px rgba(0, 0, 0, 0.3), 0 1px 8px rgba(0, 0, 0, 0.2);
-    --shadow-paper-hover: 0 15px 40px rgba(0, 0, 0, 0.4), 0 2px 10px rgba(0, 0, 0, 0.3);
-    
+    --shadow-paper: 0 10px 30px rgba(0, 0, 0, 0.18), 0 1px 4px rgba(0, 0, 0, 0.16);
+    --shadow-paper-hover: 0 22px 48px rgba(0, 0, 0, 0.28), 0 2px 8px rgba(0, 0, 0, 0.18);
+
     /* Transitions */
     --transition-fast: 0.3s ease;
-    
-    /* Typography */
-    --font-family: Arial, sans-serif;
-    --line-height-text: 1.6;
+    --transition-smooth: 0.45s cubic-bezier(0.22, 1, 0.36, 1); /* Gentle ease-out for movement */
+
+    /* Typography (system fonts only, nothing is loaded from other servers) */
+    --font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-heading: Bahnschrift, "DIN Alternate", "Franklin Gothic Medium", "Nimbus Sans Narrow", sans-serif-condensed, sans-serif;
+    --line-height-text: 1.7;
 }
 
 
@@ -52,107 +61,168 @@
     box-sizing: border-box;
 }
 
+html {
+    scroll-padding-top: var(--nav-height);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
 body {
     font-family: var(--font-family);
+    line-height: var(--line-height-text);
+    color: var(--color-text-medium);
+    background-color: var(--color-background);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
 }
 
-/* Visually hidden, but accessible to screen readers */
-.sr-only {
-    position: absolute !important;
-    width: 1px !important;
-    height: 1px !important;
-    padding: 0 !important;
-    margin: -1px !important;
-    overflow: hidden !important;
-    clip: rect(0, 0, 0, 0) !important;
-    white-space: nowrap !important;
-    border: 0 !important;
+img {
+    max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
+a {
+    color: var(--color-accent);
+    text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+.top-nav :focus-visible,
+.hero :focus-visible,
+footer :focus-visible {
+    outline-color: var(--color-accent-light);
+}
+
+.top-nav .dropdown-menu :focus-visible {
+    outline-color: var(--color-accent);
+    outline-offset: -3px;
+}
+
+/* Centers content and keeps a margin at the screen edges */
+.container {
+    width: 100%;
+    max-width: calc(var(--content-width) + 2 * var(--spacing-sm));
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--spacing-sm);
+    padding-right: var(--spacing-sm);
+}
+
+/* Keyboard shortcut to the content, visible only when focused */
+.skip-link {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 1100;
+    padding: 10px 16px;
+    color: var(--color-text-dark);
+    background-color: var(--color-white);
+    border-radius: var(--radius);
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: none;
 }
 
 
 /* ================================
-   Top Navigation Bar (Fixed)
+   Top Navigation Bar (Sticky)
    ================================ */
 
 .top-nav {
-    background-color: var(--color-primary);
-    padding: 8px var(--spacing-sm);
-    position: fixed;
+    position: sticky;
     top: 0;
-    left: 0;
-    right: 0;
-    width: 100%;
     z-index: 1000;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-sm);
+    color: var(--color-white);
+    background-color: var(--color-primary);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12), 0 4px 16px rgba(0, 0, 0, 0.2);
 }
 
-.top-nav .logo {
+.top-nav .container {
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+    min-height: var(--nav-height);
 }
 
 .top-nav .logo a {
-    display: block;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: inherit;
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
     text-decoration: none;
 }
 
 .top-nav .logo img {
-    width: 32px;
-    height: 32px;
     display: block;
+    width: var(--logo-size);
+    height: var(--logo-size);
 }
 
 .top-nav ul {
-    list-style: none;
     display: flex;
-    gap: var(--spacing-sm);
-    margin: 0;
-    padding: 0;
-    flex: 1;
-    justify-content: center;
     align-items: center;
-}
-
-.top-nav ul li {
-    position: relative;
+    gap: 4px;
+    list-style: none;
 }
 
 /* Button-style navigation items */
 .nav-button {
-    color: var(--color-white);
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 16px;
+    color: inherit;
     background: transparent;
-    text-decoration: none;
-    border: 1px solid transparent;
-    border-radius: 4px;
-    padding: 8px 16px;
-    font-size: 0.95rem;
+    border: 0;
+    border-radius: var(--radius);
     font-family: inherit;
+    font-size: 1rem;
+    text-decoration: none;
+    white-space: nowrap;
     cursor: pointer;
-    transition: all var(--transition-fast);
-    display: inline-block;
+    transition: background-color var(--transition-fast);
 }
 
 .nav-button:hover {
     background-color: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.3);
 }
 
-.nav-button:focus {
-    outline: 2px solid var(--color-white);
-    outline-offset: 2px;
+/* Line below the button: grows on hover, stays on the active page */
+.nav-button::after {
+    content: '';
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 6px;
+    height: 2px;
+    background-color: var(--color-accent-light);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-smooth);
 }
 
-/* Active page indicator */
-.top-nav a[aria-current="page"],
-.top-nav button[aria-current="page"] {
-    background-color: rgba(255, 255, 255, 0.2);
-    border-color: rgba(255, 255, 255, 0.4);
+.nav-button:hover::after,
+.nav-button[aria-current]::after {
+    transform: scaleX(1);
 }
 
 /* Dropdown menu */
@@ -160,70 +230,154 @@ body {
     position: relative;
 }
 
-.dropdown-toggle {
-    border: 1px solid transparent;
-}
-
 .dropdown-menu {
-    display: none;
-    visibility: hidden;
-    opacity: 0;
     position: absolute;
     top: 100%;
-    left: 0;
-    background-color: var(--color-white);
-    min-width: 160px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    border-radius: 4px;
-    margin-top: 8px;
-    padding: 8px 0;
-    list-style: none;
+    right: 0;
     z-index: 1001;
+    min-width: 180px;
+    background-color: var(--color-white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-paper-hover);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-6px);
     pointer-events: none;
-    transition: opacity var(--transition-fast), visibility var(--transition-fast);
+    transition: opacity var(--transition-fast), visibility var(--transition-fast), transform var(--transition-smooth);
+}
+
+/* Override the horizontal layout of ".top-nav ul". The layout stays the same
+   when hidden, so the menu can fade out without jumping, and there is no gap
+   to the button, so it stays open while the pointer moves down. */
+.top-nav .dropdown-menu {
+    display: block;
+    padding: 8px 0;
 }
 
 .dropdown:hover .dropdown-menu,
 .dropdown:focus-within .dropdown-menu {
-    display: block;
     visibility: visible;
     opacity: 1;
+    transform: translateY(0);
     pointer-events: auto;
-}
-
-.dropdown-menu li {
-    padding: 0;
 }
 
 .dropdown-menu a {
     display: block;
-    padding: 10px 16px;
-    color: var(--color-text);
+    padding: 10px 18px;
+    color: var(--color-text-dark);
     text-decoration: none;
     transition: background-color var(--transition-fast);
-    font-size: 0.9rem;
 }
 
 .dropdown-menu a:hover {
     background-color: var(--color-primary-light);
-    color: var(--color-white);
+}
+
+.dropdown-menu a[aria-current="page"] {
+    box-shadow: inset 3px 0 0 var(--color-accent);
 }
 
 
 /* ================================
-   Header Styles
+   Header Styles (Hero)
    ================================ */
 
-header {
-    background-color: var(--color-primary);
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     color: var(--color-white);
-    padding: var(--spacing-sm);
-    text-align: center;
-    margin-top: 48px; /* Space for fixed top nav */
+    background-color: var(--color-primary);
 }
 
-header h1 {
-    margin: 0;
+.hero .container {
+    padding-top: clamp(36px, 6vw, 72px);
+    padding-bottom: clamp(36px, 6vw, 72px);
+}
+
+.hero h1 {
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+}
+
+.hero p {
+    max-width: 52ch;
+    margin-top: 14px;
+    font-size: 1.125rem;
+}
+
+/* Homepage hero with photo */
+.hero-home {
+    display: flex;
+    align-items: center;
+    min-height: min(74vh, 660px);
+}
+
+.hero-home h1 {
+    max-width: 12ch;
+    font-size: clamp(2.6rem, 1.4rem + 5.4vw, 5.25rem);
+    line-height: 1;
+}
+
+.hero-home p {
+    max-width: 42ch;
+    margin-top: 24px;
+    font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 60% 60%;
+}
+
+/* Fades the photo into the theme color so the text stays readable */
+.hero-home::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: linear-gradient(to right, var(--color-primary) max(15%, 160px), transparent max(80%, 960px));
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 36px;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 50px;
+    padding: 0 26px;
+    color: var(--color-text-dark);
+    background-color: var(--color-accent-light);
+    border: 2px solid var(--color-accent-light);
+    border-radius: var(--radius);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.button:hover {
+    background-color: var(--color-white);
+    border-color: var(--color-white);
+}
+
+.button-outline {
+    color: var(--color-white);
+    background-color: transparent;
+    border-color: var(--color-white);
+}
+
+.button-outline:hover {
+    color: var(--color-text-dark);
 }
 
 
@@ -233,19 +387,116 @@ header h1 {
 
 .content {
     flex: 1;
-    padding: var(--spacing-md) var(--spacing-sm) var(--spacing-lg) var(--spacing-sm);
+    padding: clamp(48px, 7vw, var(--spacing-lg)) 0;
     background-color: var(--color-background);
 }
 
 .content h2 {
     margin-bottom: var(--spacing-sm);
     color: var(--color-text-dark);
+    font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.25rem);
+}
+
+.content h3 {
+    margin-bottom: 8px;
+    color: var(--color-text-dark);
+    font-size: 1.3rem;
 }
 
 .content p {
+    max-width: var(--text-width);
     margin-bottom: var(--spacing-xs);
-    line-height: var(--line-height-text);
-    color: var(--color-text-medium);
+}
+
+/* Heading on the left, text on the right */
+.split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--spacing-sm) var(--spacing-md);
+}
+
+/* Band with a paper background, used below the gallery */
+.band {
+    margin-top: clamp(48px, 7vw, var(--spacing-lg));
+    margin-bottom: calc(-1 * clamp(48px, 7vw, var(--spacing-lg)));
+    padding: clamp(48px, 7vw, var(--spacing-lg)) 0;
+    background-color: var(--color-white);
+}
+
+/* Text with a photo print next to it */
+.with-print {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+    gap: var(--spacing-md) clamp(32px, 6vw, 80px);
+    align-items: start;
+}
+
+.with-print .image-container {
+    max-width: 100%;
+}
+
+.with-print .image-container img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+}
+
+/* On project pages the print stays in view next to the long text */
+.sheet .with-print .image-container {
+    position: sticky;
+    top: calc(var(--nav-height) + var(--spacing-md));
+}
+
+/* Paper sheet, used on project and legal pages */
+.sheet {
+    padding: clamp(24px, 5vw, 64px);
+    background-color: var(--color-white);
+    border-radius: 2px;
+    box-shadow: var(--shadow-paper);
+}
+
+.sheet section + section,
+.sheet article + article {
+    margin-top: var(--spacing-md);
+}
+
+/* The legal page has many short sections, so its headings are smaller */
+.legal h2 {
+    margin-bottom: 8px;
+    font-size: 1.3rem;
+}
+
+.legal h3 {
+    margin: 20px 0 6px;
+    font-size: 1.05rem;
+}
+
+/* Short entries in columns on the legal page */
+.facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.facts section + section {
+    margin-top: 0;
+}
+
+/* Previous / next links */
+.pager {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px var(--spacing-sm);
+    margin-top: var(--spacing-md);
+    padding-top: var(--spacing-sm);
+    border-top: 1px solid var(--color-primary-light);
+}
+
+.pager a {
+    padding: 8px 0;
+    font-weight: 600;
 }
 
 
@@ -254,27 +505,20 @@ header h1 {
    ================================ */
 
 .content-with-watermark {
+    position: relative;
+    isolation: isolate;
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
-    position: relative;
 }
 
 .content-with-watermark::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset: 0;
+    z-index: -1;
     background-color: var(--color-background-overlay);
-    z-index: 0;
-}
-
-.content-with-watermark > * {
-    position: relative;
-    z-index: 1;
 }
 
 
@@ -284,19 +528,18 @@ header h1 {
 
 .image-gallery {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    align-items: center;
     gap: var(--gallery-gap);
     margin-top: var(--spacing-md);
-    margin-bottom: var(--spacing-md);
-    flex-wrap: wrap;
 }
 
 .image-container {
-    background: var(--color-white);
+    position: relative;
     padding: var(--image-padding);
+    background: var(--color-white);
     box-shadow: var(--shadow-paper);
-    transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+    transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
 }
 
 .image-container img {
@@ -308,7 +551,30 @@ header h1 {
 
 .image-container a {
     display: block;
+    color: inherit;
     text-decoration: none;
+}
+
+/* Makes the whole print clickable, including the caption */
+.image-gallery .image-container a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+
+/* Caption on the lower edge of the print */
+.image-container figcaption {
+    padding: 14px 2px 4px;
+    font-size: 0.95rem;
+    line-height: 1.35;
+}
+
+.image-container figcaption strong {
+    display: block;
+    color: var(--color-text-dark);
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 600;
 }
 
 /* Image Rotation Effects */
@@ -332,11 +598,21 @@ header h1 {
     transform: rotate(var(--image-rotation-large));
 }
 
-/* Image Hover Effect */
-.image-container:hover {
-    transform: rotate(0deg) scale(1.05);
+/* Image Hover Effect (also when reached with the keyboard) */
+.image-gallery .image-container:hover,
+.image-gallery .image-container:focus-within {
+    transform: rotate(0deg) scale(1.04);
     box-shadow: var(--shadow-paper-hover);
     z-index: 10;
+}
+
+/* Larger hover area while hovered, so the image does not flicker when its
+   corners rotate away from under the pointer */
+.image-gallery .image-container:hover::before {
+    content: '';
+    position: absolute;
+    inset: -14px;
+    z-index: -1;
 }
 
 
@@ -345,32 +621,48 @@ header h1 {
    ================================ */
 
 footer {
-    background-color: var(--color-primary);
     color: var(--color-white);
-    padding: var(--spacing-sm);
-    text-align: center;
+    background-color: var(--color-primary);
+    font-size: 0.95rem;
+}
+
+footer .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm) var(--spacing-md);
+    padding-top: var(--spacing-md);
+    padding-bottom: var(--spacing-md);
+}
+
+footer a {
+    color: inherit;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    list-style: none;
+}
+
+.footer-links a {
+    display: inline-block;
+    padding: 6px 0;
 }
 
 /* Validator badges in footer */
 .validator-badges {
-    display: inline-flex;
+    display: flex;
     gap: 10px;
     align-items: center;
-    margin-top: 8px;
 }
 
 .validator-badges img {
-    height: 22px;
+    display: block;
     width: auto;
-    display: inline-block;
-    vertical-align: middle;
-    filter: drop-shadow(0 1px 0 rgba(0,0,0,0.15));
-}
-
-.validator-badges a {
-    display: inline-flex;
-    align-items: center;
-    border-radius: 4px;
+    height: 22px;
 }
 
 
@@ -380,227 +672,127 @@ footer {
 
 /* Tablet size (768px and below) */
 @media screen and (max-width: 768px) {
-    /* Smaller navigation */
-    .top-nav {
-        padding: 6px var(--spacing-xs);
+    :root {
+        --nav-height: 56px;
+        --logo-size: 34px;
+        --image-size: 240px;
+        --gallery-gap: 36px;
+        --spacing-md: 32px;
     }
-    
-    .top-nav .logo img {
-        width: 28px;
-        height: 28px;
-    }
-    
-    .top-nav ul {
-        gap: 8px;
-    }
-    
+
     .nav-button {
-        padding: 6px 12px;
-        font-size: 0.85rem;
+        padding: 0 12px;
     }
-    
-    .dropdown-menu {
-        min-width: 140px;
-        font-size: 0.85rem;
+
+    .nav-button::after {
+        left: 12px;
+        right: 12px;
     }
-    
-    .dropdown-menu a {
-        padding: 8px 12px;
-        font-size: 0.85rem;
+
+    .split,
+    .with-print {
+        grid-template-columns: minmax(0, 1fr);
     }
-    
-    /* Smaller heading - adjust margin for smaller nav */
-    header {
-        margin-top: 40px; /* Reduced for smaller nav height */
+
+    .with-print .image-container {
+        max-width: 380px;
     }
-    
-    header h1 {
-        font-size: 1.5rem;
-        padding: var(--spacing-xs) 0;
+
+    .sheet .with-print .image-container {
+        position: relative;
+        top: 0;
+        order: -1;
     }
-    
-    /* Smaller content */
-    main {
-        font-size: 0.95rem;
-        padding: var(--spacing-sm);
+
+    /* Even shade, because the text covers the whole photo */
+    .hero-home::before {
+        background-image: none;
+        background-color: var(--color-primary);
+        opacity: 0.72;
     }
-    
-    main h2 {
-        font-size: 1.5rem;
-        margin-bottom: var(--spacing-xs);
-    }
-    
-    main h3 {
-        font-size: 1.2rem;
-    }
-    
-    main p,
-    main ul,
-    main ol {
-        font-size: 0.95rem;
-        line-height: 1.6;
-    }
-    
-    /* Smaller footer */
-    footer {
-        font-size: 0.85rem;
-        padding: var(--spacing-sm);
-    }
-    
-    .validator-badges {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px;
-    }
-    
-    .validator-badges img {
-        height: 20px;
-    }
-    
-    /* Smaller image boxes */
-    .image-container {
-        padding: 10px;
-    }
-    
-    .image-container img {
-        width: 180px;
-        height: 180px;
-    }
-    
-    figure {
-        gap: 30px;
-        justify-content: center;
-    }
-    
-    /* Optimize gallery for 2 columns on tablet */
-    figure {
-        grid-template-columns: repeat(auto-fit, minmax(180px, 200px));
+
+    /* Fixed backgrounds are slow or unsupported on touch devices */
+    .content-with-watermark {
+        background-attachment: scroll;
     }
 }
 
 /* Mobile size (480px and below) */
 @media screen and (max-width: 480px) {
-    /* Even smaller navigation */
-    .top-nav {
-        padding: 4px 8px;
+    :root {
+        --spacing-sm: 16px;
+        --image-size: 100%;
+        --gallery-gap: 28px;
     }
-    
-    .top-nav .logo img {
-        width: 24px;
-        height: 24px;
+
+    /* The logo alone leaves enough room for the menu */
+    .top-nav .logo span {
+        display: none;
     }
-    
-    .top-nav ul {
-        gap: 4px;
-        flex-wrap: nowrap;
-    }
-    
-    .nav-button {
-        padding: 5px 8px;
-        font-size: 0.7rem;
-        white-space: nowrap;
-    }
-    
-    .dropdown-menu {
-        min-width: 120px;
-        left: auto;
-        right: 0;
-    }
-    
-    .dropdown-menu a {
-        padding: 8px 12px;
-        font-size: 0.75rem;
-    }
-    
-    /* Even smaller heading - adjust margin for smaller nav */
-    header {
-        margin-top: 32px; /* Further reduced for mobile nav height */
-        padding: 10px;
-    }
-    
-    header h1 {
-        font-size: 1.1rem;
-        line-height: 1.3;
-    }
-    
-    /* Even smaller content */
-    main {
-        font-size: 0.85rem;
-        padding: var(--spacing-xs);
-    }
-    
-    main h2 {
-        font-size: 1.1rem;
-        margin-bottom: 10px;
-    }
-    
-    main h3 {
-        font-size: 1rem;
-    }
-    
-    main p,
-    main ul,
-    main ol {
-        font-size: 0.85rem;
-        line-height: 1.5;
-        margin-bottom: 12px;
-    }
-    
-    main ul,
-    main ol {
-        padding-left: 20px;
-    }
-    
-    /* Even smaller footer */
-    footer {
-        font-size: 0.7rem;
-        padding: 10px;
-    }
-    
-    .validator-badges {
-        flex-direction: column;
-        align-items: center;
+
+    .top-nav .container {
         gap: 8px;
+        padding-left: 10px;
+        padding-right: 6px;
     }
-    
-    .validator-badges img {
-        height: 18px;
+
+    .top-nav ul {
+        gap: 0;
     }
-    
-    /* Even smaller image boxes for mobile */
-    .image-container {
-        padding: 8px;
+
+    .nav-button {
+        padding: 0 9px;
+        font-size: 0.95rem;
     }
-    
+
+    .nav-button::after {
+        left: 9px;
+        right: 9px;
+    }
+
+    .hero-home {
+        min-height: 70vh;
+    }
+
+    /* One print per row, straight for a cleaner look */
+    .image-gallery .image-container {
+        width: 100%;
+        max-width: 340px;
+    }
+
     .image-container img {
-        width: 140px;
-        height: 140px;
+        height: auto;
+        aspect-ratio: 4 / 3;
     }
-    
-    figure {
-        gap: 20px;
-    }
-    
-    /* Stack gallery images on very small screens */
-    figure {
-        grid-template-columns: 1fr;
-        justify-items: center;
-    }
-    
-    /* Optimize content spacing */
-    .content {
-        padding: var(--spacing-xs) 10px;
-    }
-    
-    /* Reduce rotation effects on mobile for cleaner look */
+
     .rotate-left,
     .rotate-left-center,
     .rotate-right-center,
     .rotate-right {
-        transform: rotate(0deg) !important;
+        transform: none;
     }
-    
-    .image-container:hover {
+
+    .image-gallery .image-container:hover,
+    .image-gallery .image-container:focus-within {
         transform: scale(1.02);
+    }
+}
+
+
+/* ================================
+   Motion Preferences
+   ================================ */
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
     }
 }

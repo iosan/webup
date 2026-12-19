@@ -1,6 +1,6 @@
 = WebUp Industrial Engineering - Documentation
 iosan <https://github.com/iosan/webup>
-v0.5.1, 2025-11-13
+v0.5.2, 2026-12-19
 :toc: left
 :toclevels: 3
 :sectnums:
@@ -43,7 +43,7 @@ WebUp is a professional HTML5/CSS3 website designed for industrial engineering c
 |3 breakpoints: Desktop (>768px), Tablet (≤768px), Mobile (≤480px)
 
 |Git
-|Version control on branch v0.5.1
+|Version control on branch v0.5.2
 
 |PlantUML
 |Architecture diagram generation
@@ -74,11 +74,11 @@ For detailed responsive layout information with visual examples, see link:respon
 cd webup
 ----
 
-. Switch to the v0.5.1 branch:
+. Switch to the v0.5.2 branch:
 +
 [source,bash]
 ----
-git checkout v0.5.1
+git checkout v0.5.2
 ----
 
 +
@@ -132,13 +132,13 @@ webup/
     │   ├── style.css         # Main stylesheet
     │   └── themes.md         # Theme variations guide
     └── images/
-        ├── metal1.jpg        # Project image 1 (placeholder)
-        ├── metal2.jpg        # Project image 2 (placeholder)
-        ├── metal3.jpg        # Project image 3 (placeholder)
-        ├── metal4.jpg        # Project image 4 (placeholder)
-        ├── metal5.jpg        # Project image 5 (placeholder)
-        ├── gear.png          # Logo image (80x80px)
-        └── gear.ico          # Favicon
+        ├── metal_01.jpeg        # Project image 1 (placeholder)
+        ├── metal_02.jpeg        # Project image 2 (placeholder)
+        ├── metal_03.jpeg        # Project image 3 (placeholder)
+        ├── metal_04.jpeg        # Project image 4 (placeholder)
+        ├── metal_05.jpeg        # Project image 5 (placeholder)
+        ├── logo.png             # Logo image (128x128px)
+        └── favicon.ico          # Favicon
 ----
 
 == Architecture Overview
@@ -149,7 +149,7 @@ The diagram shows top-level files (licensing, meta, documentation) and the split
 
 === Semantic HTML Skeleton
 image::html-structure.png[Semantic HTML layout,align=center]
-Every page shares the same accessible structure: `<header>` (logo + nav), `<main>` (content/articles), `<footer>` (legal + navigation anchor).
+Every page shares the same accessible structure: skip link, `<nav>` (logo + menu), `<header>` (page title), `<main>` (content), `<footer>` (copyright, links and validator badges).
 
 === CSS Variable & Layer Architecture
 image::css-architecture.png[CSS tokens and style sections,align=center]
@@ -181,83 +181,93 @@ The stylesheet is segmented for maintainability:
 
 * CSS Variables (design tokens)
 * Global Styles (reset + body)
-* Visually Hidden Utility (.sr-only)
-* Top Navigation Bar (fixed position with logo and menu)
-* Header Styles (centered title)
-* Content Area Styles
+* Global helpers (`.container`, `.skip-link`)
+* Top Navigation Bar (sticky, with logo and menu)
+* Header Styles (`.hero`, buttons)
+* Content Area Styles (two-column layouts, paper sheet, previous/next links)
 * Watermark Background Styles
 * Image Gallery Styles
 * Footer Styles (scrolling with validator badges)
 * Responsive Media Queries (tablet and mobile breakpoints)
+* Motion Preferences (`prefers-reduced-motion`)
 
 Each segment consumes tokens from `:root` for consistent theming.
 
+== Page Design
+
+The design builds on the original idea of the project: a warm industrial look with photos that lie on the page like paper prints.
+
+* **Homepage**: photo header with title and two buttons, gallery of five captioned prints, text section on a paper background
+* **About and Contact**: title header, text and one photo print
+* **Project pages**: the project photo as a watermark, a paper sheet with text, the photo print and previous/next links
+* **Impressum**: paper sheet with the legal entries in columns
+
 == Navigation System
 
-=== Fixed Top Navigation Bar
+=== Sticky Top Navigation Bar
 
-The website features a modern fixed navigation bar that stays visible while scrolling:
+The website features a navigation bar that stays visible while scrolling:
 
-* **Position**: Fixed at the top of the viewport (z-index: 1000)
-* **Logo**: 32px gear logo on the left, links to homepage
-* **Menu Items**: Centered button-style links (Home, About, Contact, Projects)
+* **Position**: `position: sticky` at the top of the viewport (z-index: 1000)
+* **Logo**: 40px logo and site name on the left, links to homepage
+* **Menu Items**: Links on the right (Home, About, Contact, Projects)
 * **Dropdown**: Projects menu reveals links to all 5 project detail pages
-* **Active State**: Current page highlighted with background and border
-* **Responsive**: Scales down for tablet (28px logo) and mobile (24px logo)
+* **Active State**: Current page marked with a copper underline
+* **Responsive**: 34px logo on tablet and mobile, the site name is hidden on mobile
 
 [source,html]
 ----
 <nav class="top-nav" aria-label="Main navigation">
-    <div class="logo">
-        <a href="index.html" aria-label="WebUp Home">
-            <img src="images/gear.png" alt="WebUp Logo">
-        </a>
+    <div class="container">
+        <div class="logo">
+            <a href="index.html" aria-label="WebUp Home">
+                <img src="images/logo.png" alt="" width="128" height="128">
+                <span>WebUp</span>
+            </a>
+        </div>
+        <ul>
+            <li><a href="index.html" class="nav-button" aria-current="page">Home</a></li>
+            <!-- ... About, Contact ... -->
+            <li class="dropdown">
+                <button type="button" class="nav-button dropdown-toggle" aria-haspopup="true">Projects ▾</button>
+                <ul class="dropdown-menu">
+                    <li><a href="image1.html">Project 1</a></li>
+                    <!-- ... more projects ... -->
+                </ul>
+            </li>
+        </ul>
     </div>
-    <ul>
-        <li><a href="index.html" class="nav-button" aria-current="page">Home</a></li>
-        <li><a href="about.html" class="nav-button">About</a></li>
-        <li><a href="contact.html" class="nav-button">Contact</a></li>
-        <li class="dropdown">
-            <button class="nav-button dropdown-toggle" aria-haspopup="true" aria-expanded="false">
-                Projects ▾
-            </button>
-            <ul class="dropdown-menu">
-                <li><a href="image1.html">Project 1</a></li>
-                <li><a href="image2.html">Project 2</a></li>
-                <li><a href="image3.html">Project 3</a></li>
-                <li><a href="image4.html">Project 4</a></li>
-                <li><a href="image5.html">Project 5</a></li>
-            </ul>
-        </li>
-    </ul>
 </nav>
 ----
 
 === Button-Style Menu Items
 
-Navigation items are styled as modern buttons with:
+Navigation items share one style for links and the dropdown button:
 
-* Transparent background with subtle borders
-* Padding: 8px vertical, 16px horizontal
-* Border radius for rounded corners
-* Hover effect: semi-transparent white background
+* 44px high, so they are easy to tap
+* Light background on hover
+* Copper line that grows below the item on hover
+* The line stays visible on the active page (`aria-current`)
 * Focus outline for keyboard navigation
-* Active page indicator: darker background and visible border
 
 [source,css]
 ----
-.nav-button {
-    color: var(--color-white);
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: 4px;
-    padding: 8px 16px;
-    transition: all var(--transition-fast);
+.nav-button::after {
+    content: '';
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 6px;
+    height: 2px;
+    background-color: var(--color-accent-light);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--transition-smooth);
 }
 
-.nav-button:hover {
-    background-color: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.3);
+.nav-button:hover::after,
+.nav-button[aria-current]::after {
+    transform: scaleX(1);
 }
 ----
 
@@ -265,32 +275,32 @@ Navigation items are styled as modern buttons with:
 
 The Projects dropdown provides access to all project detail pages:
 
-* **Hidden by Default**: `display: none`, `visibility: hidden`, `opacity: 0`
+* **Hidden by Default**: `visibility: hidden`, `opacity: 0`
 * **Activated on Hover**: Uses `:hover` and `:focus-within` pseudo-classes
-* **Smooth Transition**: Fades in with opacity transition
+* **Smooth Transition**: Fades and slides in and out; respects `prefers-reduced-motion`
 * **Elevated**: Box shadow creates depth and separation
 * **Accessible**: `aria-haspopup` and keyboard navigation support
 
 [source,css]
 ----
 .dropdown-menu {
-    display: none;
     visibility: hidden;
     opacity: 0;
+    transform: translateY(-6px);
     position: absolute;
     top: 100%;
-    left: 0;
+    right: 0;
     background-color: var(--color-white);
-    min-width: 160px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-    transition: opacity var(--transition-fast);
+    min-width: 180px;
+    box-shadow: var(--shadow-paper-hover);
+    transition: opacity var(--transition-fast), visibility var(--transition-fast), transform var(--transition-smooth);
 }
 
 .dropdown:hover .dropdown-menu,
 .dropdown:focus-within .dropdown-menu {
-    display: block;
     visibility: visible;
     opacity: 1;
+    transform: translateY(0);
 }
 ----
 
@@ -302,11 +312,11 @@ The website adapts to different screen sizes using:
 
 * **CSS Media Queries**: Two breakpoints at 768px (tablet) and 480px (mobile)
 * **Flexbox Layouts**: Flexible navigation and content arrangement
-* **Flexible Images**: `max-width: 100%` and explicit sizing for breakpoints
+* **Flexible Images**: `max-width: 100%`, `object-fit: cover` and lazy loading in the gallery
 * **Viewport Meta Tag**: Ensures proper mobile rendering
-* **Responsive Navigation**: Logo and menu scale down on smaller screens
-* **Responsive Typography**: Font sizes reduce at tablet and mobile breakpoints
-* **Responsive Images**: Gallery boxes scale from 250px → 180px → 140px
+* **Responsive Navigation**: Logo and menu spacing shrink, touch targets stay 44px high
+* **Responsive Typography**: Headings scale fluidly with `clamp()`, body text stays 16px
+* **Responsive Images**: Gallery prints scale from 280px → 240px → full width
 * **Single Column Layout**: Gallery switches to 1 column on mobile
 
 ==== Breakpoint Details
@@ -315,45 +325,45 @@ The website adapts to different screen sizes using:
 |===
 |Element |Desktop (>768px) |Tablet (≤768px) |Mobile (≤480px)
 
-|Navigation Logo
-|32px
-|28px
-|24px
+|Navigation height
+|64px
+|56px
+|56px
 
-|Header Margin
+|Logo
+|40px with name
+|34px with name
+|34px without name
+
+|Gallery images
+|280px
+|240px
+|Full width, up to 340px
+
+|Gallery gap
 |48px
-|40px
-|32px
+|36px
+|28px
 
-|Gallery Images
-|250px
-|180px
-|140px
+|Print rotation
+|2° and 4°
+|2° and 4°
+|None
 
-|Image Padding
-|15px
-|10px
-|8px
+|Menu item height
+|44px
+|44px
+|44px
 
-|Gallery Gap
-|40px
-|30px
-|20px
+|Homepage title
+|Up to 84px
+|About 64px
+|About 42px
 
-|H1 Font Size
-|Default
-|1.5rem
-|1.2rem
-
-|Body Font Size
-|Default
-|0.95rem
-|0.85rem
-
-|Nav Button Padding
-|8px 16px
-|6px 12px
-|5px 8px
+|Body text
+|16px
+|16px
+|16px
 |===
 
 === Accessibility
@@ -362,14 +372,13 @@ WCAG compliance features:
 
 * Semantic HTML5 elements (`<header>`, `<nav>`, `<main>`, `<footer>`, `<figure>`)
 * ARIA labels for navigation (`aria-label`, `aria-current`)
-* ARIA attributes for dropdown (`aria-haspopup`, `aria-expanded`)
+* ARIA attribute for dropdown (`aria-haspopup`)
 * Proper heading hierarchy (h1 → h2)
 * Descriptive alt text for images
 * Keyboard navigation support with focus styles
 * Focus management with `:focus-within` for dropdowns
-* Screen-reader-only content with `.sr-only` class
-* Sufficient color contrast ratios
-* Skip-to-content functionality (implicit with fixed nav)
+* Skip link to the main content
+* No animations when `prefers-reduced-motion` is set
 * Sufficient color contrast ratios
 
 === SEO Optimization
@@ -405,17 +414,19 @@ Easy theme customization through CSS variables:
     /* Colors */
     --color-primary: #3d2f21;
     --color-background: #f4f4f4;
+    --color-accent: #8a5522;
+    --color-accent-light: #d9a468;
     
     /* Spacing */
     --spacing-sm: 20px;
     --spacing-md: 40px;
     
     /* Logo */
-    --logo-size: 80px;
+    --logo-size: 40px;
     
     /* Gallery */
-    --image-size: 250px;
-    --image-rotation-large: 6deg;
+    --image-size: 280px;
+    --image-rotation-large: 4deg;
 }
 ----
 
@@ -437,14 +448,15 @@ Edit the CSS variables in `css/style.css`:
 
 === Changing Logo
 
-. Replace `images/gear.png` with your logo (recommended: 80x80px)
-. Replace `images/gear.ico` with your favicon
-. Update the CSS variable if using different size:
+. Replace `images/logo.png` with your logo (recommended: square PNG with transparent background, 128x128px)
+. Replace `images/favicon.ico` with your favicon (ICO containing 16x16, 32x32 and 48x48px)
+. Change the name next to the logo in the `<span>` of each page
+. To change the displayed size, edit `--logo-size` in `css/style.css` (the tablet media query sets 34px):
 +
 [source,css]
 ----
 :root {
-    --logo-size: 100px;  /* Adjust as needed */
+    --logo-size: 48px;  /* The navigation bar is 64px high */
 }
 ----
 
@@ -462,23 +474,24 @@ Change image count or arrangement in `index.html`:
 
 [source,html]
 ----
-<section class="image-gallery" aria-label="Project Gallery">
-    <article class="image-container rotate-left">
+<div class="image-gallery">
+    <figure class="image-container rotate-left">
         <a href="image1.html">
-            <img src="images/metal1.jpg" alt="Project 1">
+            <img src="images/metal_01.jpeg" alt="Describe the photo" width="1268" height="830" loading="lazy">
         </a>
-    </article>
+        <figcaption><strong>Structural Steel Assembly</strong> Project 1</figcaption>
+    </figure>
     <!-- Add more images -->
-</section>
+</div>
 ----
 
 Rotation classes available:
 
-* `rotate-left` (-6deg)
-* `rotate-left-center` (-3deg)
+* `rotate-left` (-4deg)
+* `rotate-left-center` (-2deg)
 * `rotate-center` (0deg)
-* `rotate-right-center` (+3deg)
-* `rotate-right` (+6deg)
+* `rotate-right-center` (+2deg)
+* `rotate-right` (+4deg)
 
 == Deployment
 
@@ -591,30 +604,24 @@ Test regularly in:
 [source,html]
 ----
 <!-- Correct -->
-<img src="images/metal1.jpg" alt="Project">
+<img src="images/metal_01.jpeg" alt="Project">
 
 <!-- Incorrect -->
-<img src="/images/metal1.jpg" alt="Project">
+<img src="/images/metal_01.jpeg" alt="Project">
 <img src="Images/Metal1.jpg" alt="Project">
 ----
 
-==== Fixed Footer Overlapping Content
+==== Logo Too Large or Too Small
 
-*Problem:* Footer covers bottom content
+*Problem:* Logo does not fit the navigation bar
 
-*Solution:* Content has `padding-bottom: 100px` to prevent overlap
-
-==== Logo Position Wrong
-
-*Problem:* Logo doesn't align properly
-
-*Solution:* Adjust CSS variables:
+*Solution:* Adjust the CSS variables:
 
 [source,css]
 ----
 :root {
-    --logo-position-left: 20px;  /* Adjust horizontal position */
-    --logo-size: 80px;           /* Adjust size */
+    --logo-size: 40px;   /* Logo size */
+    --nav-height: 64px;  /* Height of the navigation bar */
 }
 ----
 
@@ -627,8 +634,8 @@ Test regularly in:
 [source,css]
 ----
 :root {
-    --image-size: 250px;  /* Reduce for smaller screens */
-    --gallery-gap: 40px;  /* Reduce spacing */
+    --image-size: 280px;  /* Reduce for smaller screens */
+    --gallery-gap: 48px;  /* Reduce spacing */
 }
 ----
 
@@ -652,14 +659,14 @@ This project is licensed under the MIT License. See link:../LICENSE[LICENSE] fil
 ====
 *Image Licensing Notice:*
 
-The placeholder images (metal1-5.jpg, gear.png, gear.ico) are NOT covered by the MIT License and must be replaced with properly licensed images before commercial use.
+The placeholder images (metal_01-05.jpeg, logo.png, favicon.ico) are NOT covered by the MIT License and must be replaced with properly licensed images before commercial use.
 ====
 
 == Support
 
 * GitHub Issues: https://github.com/iosan/webup/issues
 * Repository: https://github.com/iosan/webup
-* Branch: v0.5.1
+* Branch: v0.5.2
 
 == Appendix
 
@@ -725,6 +732,6 @@ The website targets these SEO keywords:
 
 ---
 
-*Last Updated:* November 6, 2025 +
-*Version:* 0.5.1 +
+*Last Updated:* December 19, 2026 +
+*Version:* 0.5.2 +
 *Author:* iosan
