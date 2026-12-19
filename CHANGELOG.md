@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Architecture diagrams redrawn in Mermaid (`docs/diagrams/*.mmd`) to match the current pages, styles and deployment
 - `make diagrams`, `make docker-diagrams` and `build.yml` use the Mermaid CLI instead of PlantUML and Graphviz
 - PDFs are rebuilt when a diagram changes
+- Compressed the five photos from 3.9 MB to 0.8 MB in total, with the same size in pixels
 
 ### Fixed
 - Installation steps and project structure in `docs/index.adoc`
