@@ -7,27 +7,28 @@ Location: [Your Location]
 Thanks to the open-source community for inspiration and tools.
 
 /* SITE */
-Last update: 2025/11/13
-Version: 0.5.1
+Last update: 2026/12/19
+Version: 0.5.2
 Standards: HTML5, CSS3, Accessibility (WCAG)
-Components: Semantic HTML, Responsive CSS, SEO Optimization, Fixed Navigation, Dropdown Menu
+Components: Semantic HTML, Responsive CSS, SEO Optimization, Sticky Navigation, Dropdown Menu
 Software: VS Code, Git, GIMP, PlantUML, AsciiDoctor
 Languages: HTML, CSS
 Design: Industrial Metal Engineering Theme (Adaptable Template)
-Color Scheme: Dark Sepia (#3d2f21) with Light Gray (#f4f4f4)
+Color Scheme: Dark Sepia (#3d2f21) with Copper (#8a5522, #d9a468) and Light Gray (#f4f4f4)
 
 /* FEATURES */
 - Fully Responsive Design (Desktop, Tablet, Mobile)
-- Fixed Top Navigation Bar
-- Button-Style Menu with Dropdown
+- Sticky Top Navigation Bar with Dropdown
+- Photo Header and Paper-Sheet Project Pages
 - Active Page Indicators
+- No JavaScript, No External Fonts
 - Accessibility (ARIA labels, keyboard navigation)
 - SEO Optimized
 - Privacy Compliant
 - Paper Shadow Effects
 - Interactive Image Gallery
 - Scrolling Footer with W3C Badges
-- Custom Logo (32px responsive)
+- Custom Logo
 - CSS Variables for Theming
 - Architecture Diagrams
 - Comprehensive Documentation

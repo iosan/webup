@@ -29,7 +29,7 @@ partition "Validation" {
 :Replace placeholder images?;
 note right
     CRITICAL: Must replace
-    metal1-5.jpg with
+    metal_01-05.jpeg with
     licensed images
 end note
 

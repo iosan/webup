@@ -22,7 +22,7 @@ package "HTML Page Structure" {
             }
             
             component "<link>" as link {
-                [favicon (gear.ico)]
+                [favicon (favicon.ico)]
                 [stylesheet (style.css)]
             }
             
@@ -31,37 +31,40 @@ package "HTML Page Structure" {
         
         component "<body>" as body {
             
-            component "<header>" as header {
+            component "<a class='skip-link'>" as skip
+
+            component "<nav class='top-nav'>" as nav {
                 component "<div class='logo'>" as logo {
-                    [<a> with <img>]
+                    [<a> with <img> and name]
                 }
-                
+                component "<ul>" as ul {
+                    [<li><a> links]
+                    [Projects dropdown]
+                }
+            }
+
+            component "<header class='hero'>" as header {
                 component "<h1>" as h1
-                
-                component "<nav>" as nav {
-                    component "<ul>" as ul {
-                        [<li><a> links]
-                    }
-                }
+                [Intro text]
             }
-            
+
             component "<main class='content'>" as main {
-                component "<h2>" as h2
-                
-                component "<section class='image-gallery'>" as gallery {
-                    component "<article class='image-container'>" as article1 {
-                        [<a><img> metal1.jpg]
+                component "<section id='projects'>" as projects {
+                    component "<h2>" as h2
+                    component "<div class='image-gallery'>" as gallery {
+                        component "<figure class='image-container'> (5x)" as figure1 {
+                            [<a><img> metal_01.jpeg]
+                            [<figcaption>]
+                        }
                     }
-                    component "<article>" as article2
-                    component "<article>" as article3
-                    component "<article>" as article4
-                    component "<article>" as article5
                 }
+                component "<section class='band'>" as band
             }
-            
+
             component "<footer>" as footer {
                 [Copyright text]
-                [<a> to impressum]
+                [Links, <a> to impressum]
+                [Validator badges]
             }
         }
     }
@@ -76,24 +79,11 @@ head --> meta
 head --> link
 head --> title
 
+body --> skip
+body --> nav
 body --> header
 body --> main
 body --> footer
-
-header --> logo
-header --> h1
-header --> nav
-
-nav --> ul
-
-main --> h2
-main --> gallery
-
-gallery --> article1
-gallery --> article2
-gallery --> article3
-gallery --> article4
-gallery --> article5
 
 note right of meta
     **SEO & Accessibility**
@@ -104,25 +94,23 @@ note right of meta
     - Robots: noindex for private pages
 end note
 
-note right of header
+note right of nav
     **ARIA Labels**
-    - <nav aria-label="Main Navigation">
-    - <section aria-label="Project Gallery">
+    - <nav aria-label="Main navigation">
+    - <section aria-labelledby="projects-title">
     - aria-current="page"
 end note
 
 note right of main
     **Semantic HTML5**
     - <header>, <nav>, <main>
-    - <article>, <section>, <footer>
+    - <article>, <section>, <figure>
+    - <footer>
     - Proper heading hierarchy
 end note
 
 note bottom of footer
-    **Fixed Position**
-    - position: fixed
-    - bottom: 0
-    - width: 100%
+    Scrolls with the page
 end note
 
 @enduml

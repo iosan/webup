@@ -10,6 +10,8 @@ actor "Developer" as dev
 rectangle "Theme Configuration\n(:root)" as root {
     rectangle "Color Variables" as colors {
         card "--color-primary" as primary #3d2f21
+        card "--color-accent" as accent #8a5522
+        card "--color-accent-light" as accentlight #d9a468
         card "--color-background" as bg #f4f4f4
         card "--color-text-dark" as text #333333
     }
@@ -21,9 +23,9 @@ rectangle "Theme Configuration\n(:root)" as root {
     }
     
     rectangle "Component Variables" as components {
-        card "--logo-size: 80px" as logo
-        card "--image-size: 250px" as img
-        card "--gallery-gap: 40px" as gap
+        card "--logo-size: 40px" as logo
+        card "--image-size: 280px" as img
+        card "--gallery-gap: 48px" as gap
     }
 }
 
@@ -59,6 +61,7 @@ root --> styles : "2. Variables applied"
 
 colors --> header : background-color
 colors --> footer : background-color
+colors --> nav : background-color
 colors --> content : background-color
 colors --> gallery : colors
 
@@ -67,7 +70,7 @@ spacing --> content : padding
 spacing --> gallery : gap
 
 components --> gallery : image size
-components --> header : logo size
+components --> nav : logo size
 
 styles --> pages : "3. Styles rendered"
 

@@ -1,6 +1,6 @@
 = Deployment Guide
 iosan
-v0.5.1, 2025-11-13
+v0.5.2, 2026-12-19
 :toc: left
 :toclevels: 2
 :sectnums:
@@ -692,5 +692,5 @@ git push origin gh-pages
 
 ---
 
-*Last Updated:* November 6, 2025 +
-*Version:* 0.5.1
+*Last Updated:* December 19, 2026 +
+*Version:* 0.5.2

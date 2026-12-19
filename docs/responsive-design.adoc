@@ -1,6 +1,6 @@
 = Responsive Design Guide
 iosan <https://github.com/iosan/webup>
-v0.5.1, 2025-11-13
+v0.5.2, 2026-12-19
 :toc: left
 :toclevels: 3
 :sectnums:
@@ -33,325 +33,157 @@ The website uses two primary CSS media query breakpoints:
 |Compact layout for smartphones
 |===
 
+== Sizes at a Glance
+
+[cols="2,1,1,1"]
+|===
+|Element |Desktop |Tablet (≤768px) |Mobile (≤480px)
+
+|Navigation height
+|64px
+|56px
+|56px
+
+|Logo
+|40px with name
+|34px with name
+|34px without name
+
+|Gallery images
+|280px
+|240px
+|Full width, up to 340px
+
+|Gallery gap
+|48px
+|36px
+|28px
+
+|Print rotation
+|2° and 4°
+|2° and 4°
+|None
+
+|Menu item height
+|44px
+|44px
+|44px
+
+|Homepage title
+|Up to 84px
+|About 64px
+|About 42px
+
+|Body text
+|16px
+|16px
+|16px
+|===
+
 == Desktop Layout
 
 === Viewport: > 768px
 
-The desktop layout provides the full experience with maximum visual impact.
+image::desktop-layout.jpg[Desktop Layout,align=center,width=100%]
 
-image::desktop-layout.svg[Desktop Layout,align=center,width=100%]
-
-=== Desktop Features
-
-* **Navigation**: Full-size 32px logo, standard button spacing (8px/16px padding)
-* **Typography**: Default font sizes for optimal readability
-* **Gallery**: 5 images in flexible grid with paper shadow effects and rotation
-* **Layout**: Multi-column gallery (3-2 layout), generous spacing (40px gaps)
-* **Footer**: Full-width with horizontal validator badges
-* **Rotation Effects**: Active rotation transforms for visual interest
-
-=== Desktop Specifications
-
-[cols="1,1"]
-|===
-|Element |Size
-
-|Logo
-|32×32px
-
-|Nav Height
-|48px
-
-|Header Margin
-|48px
-
-|Gallery Images
-|250×250px
-
-|Image Padding
-|15px
-
-|Gallery Gap
-|40px
-
-|Button Padding
-|8px / 16px
-
-|H1 Font
-|Default (≈2rem)
-
-|Body Font
-|Default (≈1rem)
-|===
+* **Navigation**: Logo and site name on the left, menu on the right
+* **Homepage header**: The photo fades into the theme color on the left, so the title stays readable
+* **Gallery**: Rotated prints in centered rows, three and two on wide screens
+* **Two columns**: Heading or photo print next to the text
+* **Project pages**: The print stays in view while the text scrolls
+* **Watermark**: The project photo stays fixed behind the paper sheet
 
 == Tablet Layout
 
 === Viewport: ≤ 768px
 
-The tablet layout optimizes space while maintaining visual hierarchy and usability.
+image::tablet-layout.jpg[Tablet Layout,align=center,width=70%]
 
-image::tablet-layout.svg[Tablet Layout,align=center,width=100%]
-
-=== Tablet Optimizations
-
-* **Navigation**: Reduced to 28px logo, smaller gaps (8px), compact buttons (6px/12px)
-* **Typography**: Scaled down 5-10% for better fit
-* **Gallery**: 2-column grid with auto-fit, centered images (180×180px)
-* **Layout**: Reduced spacing (30px gaps), wrapped footer badges
-* **Header**: Reduced margin (40px) to minimize gap
-* **Responsive Grid**: Uses CSS Grid `repeat(auto-fit, minmax(180px, 200px))`
-
-=== Tablet Specifications
-
-[cols="1,1,1"]
-|===
-|Element |Desktop |Tablet
-
-|Logo
-|32px
-|28px
-
-|Nav Height
-|48px
-|40px
-
-|Header Margin
-|48px
-|40px
-
-|Gallery Images
-|250px
-|180px
-
-|Image Padding
-|15px
-|10px
-
-|Gallery Gap
-|40px
-|30px
-
-|Button Padding
-|8/16px
-|6/12px
-
-|H1 Font
-|default
-|1.5rem
-
-|Body Font
-|default
-|0.95rem
-|===
+* **Navigation**: 56px high with less space between the items
+* **Homepage header**: Even shade over the whole photo, because the text covers more of it
+* **Gallery**: Two prints per row
+* **One column**: Text and photo prints are stacked; on project pages the print comes first
+* **Watermark**: Scrolls with the page, because fixed backgrounds are slow or unsupported on touch devices
 
 == Mobile Layout
 
 === Viewport: ≤ 480px
 
-The mobile layout prioritizes content readability and touch-friendly interactions.
+image::mobile-layout.jpg[Mobile Layout,align=center,width=45%]
 
-image::mobile-layout.svg[Mobile Layout,align=center,width=100%]
-
-=== Mobile Optimizations
-
-* **Navigation**: Compact 24px logo, minimal gaps (4px), tiny buttons (5px/8px)
-* **Typography**: Reduced to 70-85% of desktop size for screen efficiency
-* **Gallery**: Single column layout, centered images (140×140px)
-* **Layout**: Minimal spacing (20px gaps), stacked footer badges
-* **Rotation**: Disabled for cleaner appearance (transform: rotate(0deg))
-* **Dropdown**: Right-aligned to prevent off-screen overflow
-* **Content**: Reduced padding (10px), tighter line-height (1.5)
-* **Lists**: Reduced padding-left (20px) for narrow screens
-
-=== Mobile Specifications
-
-[cols="1,1,1,1"]
-|===
-|Element |Desktop |Tablet |Mobile
-
-|Logo
-|32px
-|28px
-|24px
-
-|Nav Height
-|48px
-|40px
-|32px
-
-|Header Margin
-|48px
-|40px
-|32px
-
-|Gallery Images
-|250px
-|180px
-|140px
-
-|Image Padding
-|15px
-|10px
-|8px
-
-|Gallery Gap
-|40px
-|30px
-|20px
-
-|Button Padding
-|8/16px
-|6/12px
-|5/8px
-
-|H1 Font
-|default
-|1.5rem
-|1.1rem
-
-|Body Font
-|default
-|0.95rem
-|0.85rem
-
-|Footer Font
-|default
-|0.85rem
-|0.7rem
-|===
-
-=== Mobile-Specific Enhancements
-
-[source,css]
-----
-@media screen and (max-width: 480px) {
-    /* Disable rotation for cleaner mobile appearance */
-    .rotate-left,
-    .rotate-left-center,
-    .rotate-right-center,
-    .rotate-right {
-        transform: rotate(0deg) !important;
-    }
-    
-    /* Simpler hover effect */
-    .image-container:hover {
-        transform: scale(1.02);
-    }
-    
-    /* Right-align dropdown to prevent overflow */
-    .dropdown-menu {
-        left: auto;
-        right: 0;
-    }
-    
-    /* Prevent menu wrapping */
-    .top-nav ul {
-        flex-wrap: nowrap;
-    }
-    
-    .nav-button {
-        white-space: nowrap;
-    }
-}
-----
+* **Navigation**: Logo without the site name, all four menu items remain visible
+* **Gallery**: One straight print per row in 4:3 format
+* **Text**: Stays at 16px for easy reading
+* **Footer**: Copyright, links and badges are stacked
 
 == Responsive CSS Strategy
 
-=== Mobile-First Approach
+=== Variables Instead of Overrides
 
-While the base styles target desktop, the media queries progressively enhance for smaller screens:
+The base styles target the desktop. The media queries mostly change variables, and the components follow:
 
 [source,css]
 ----
-/* Base styles (desktop) */
-:root {
-    --image-size: 250px;
-    --gallery-gap: 40px;
-}
-
-/* Tablet adjustments */
 @media screen and (max-width: 768px) {
-    .image-container img {
-        width: 180px;
-        height: 180px;
-    }
-    
-    figure {
-        gap: 30px;
-        grid-template-columns: repeat(auto-fit, minmax(180px, 200px));
+    :root {
+        --nav-height: 56px;
+        --logo-size: 34px;
+        --image-size: 240px;
+        --gallery-gap: 36px;
     }
 }
 
-/* Mobile adjustments */
 @media screen and (max-width: 480px) {
-    .image-container img {
-        width: 140px;
-        height: 140px;
-    }
-    
-    figure {
-        gap: 20px;
-        grid-template-columns: 1fr;
+    :root {
+        --image-size: 100%;
+        --gallery-gap: 28px;
     }
 }
 ----
 
-=== Flexbox Navigation
+=== Fluid Typography and Spacing
 
-The navigation uses flexbox for fluid responsiveness:
+Headings and section spacing scale smoothly between the breakpoints:
 
 [source,css]
 ----
-.top-nav {
-    display: flex;
-    align-items: center;
-    gap: var(--spacing-sm);
+.hero h1 {
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
 }
 
-.top-nav ul {
+.content {
+    padding: clamp(48px, 7vw, var(--spacing-lg)) 0;
+}
+----
+
+=== Flexbox Gallery
+
+The prints wrap into as many centered rows as needed:
+
+[source,css]
+----
+.image-gallery {
     display: flex;
-    gap: 8px;
-    flex: 1;
+    flex-wrap: wrap;
     justify-content: center;
-}
-
-/* Mobile: tighter spacing */
-@media screen and (max-width: 480px) {
-    .top-nav ul {
-        gap: 4px;
-        flex-wrap: nowrap;
-    }
+    gap: var(--gallery-gap);
 }
 ----
 
-=== CSS Grid Gallery
+=== CSS Grid Columns
 
-The gallery uses CSS Grid with auto-fit for flexible columns:
+Two-column areas become one column on tablets:
 
 [source,css]
 ----
-/* Desktop: flexible multi-column */
-figure {
+.with-print {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 40px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
 }
 
-/* Tablet: 2 columns */
 @media screen and (max-width: 768px) {
-    figure {
-        grid-template-columns: repeat(auto-fit, minmax(180px, 200px));
-        gap: 30px;
-        justify-content: center;
-    }
-}
-
-/* Mobile: single column */
-@media screen and (max-width: 480px) {
-    figure {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        justify-items: center;
+    .with-print {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
 ----
@@ -422,18 +254,18 @@ Test responsive layouts using browser developer tools:
 
 === Image Optimization
 
-While the current implementation uses fixed-size images, consider these enhancements:
+Gallery images are loaded lazily and have fixed `width` and `height` attributes, so the page does not jump while loading. The next step would be several sizes per image:
 
 [source,html]
 ----
 <!-- Responsive images with srcset -->
-<img src="images/metal1.jpg"
-     srcset="images/metal1-480w.jpg 480w,
-             images/metal1-768w.jpg 768w,
-             images/metal1-1200w.jpg 1200w"
-     sizes="(max-width: 480px) 140px,
-            (max-width: 768px) 180px,
-            250px"
+<img src="images/metal_01.jpeg"
+     srcset="images/metal_01-480w.jpeg 480w,
+             images/metal_01-768w.jpeg 768w,
+             images/metal_01-1200w.jpeg 1200w"
+     sizes="(max-width: 480px) 100vw,
+            (max-width: 768px) 240px,
+            280px"
      alt="Project 1">
 ----
 
@@ -450,7 +282,7 @@ While the current implementation uses fixed-size images, consider these enhancem
 |Flexbox fallback possible
 
 |CSS Variables
-|IE 11+
+|All current browsers
 |Static values as fallback
 
 |Media Queries
@@ -503,16 +335,16 @@ Potential responsive improvements:
 2. **Responsive Images**: Use `srcset` and `<picture>` for optimized loading
 3. **Landscape Modes**: Specific styles for landscape mobile orientation
 4. **Print Styles**: Optimized `@media print` stylesheet
-5. **Reduced Motion**: Respect `prefers-reduced-motion` user preference
-6. **Dark Mode**: `prefers-color-scheme` media query support
-7. **High DPI**: Retina/HiDPI image alternatives
+5. **Dark Mode**: `prefers-color-scheme` media query support
+6. **High DPI**: Retina/HiDPI image alternatives
 
 [source,css]
 ----
-/* Future: Respect user motion preferences */
+/* Implemented in v0.5.2: Respect user motion preferences */
 @media (prefers-reduced-motion: reduce) {
-    * {
-        animation: none !important;
+    *,
+    *::before,
+    *::after {
         transition: none !important;
     }
 }
@@ -534,7 +366,7 @@ The WebUp responsive design system provides:
 * **Fluid Layouts**: CSS Grid and Flexbox for adaptability
 * **Optimized Performance**: CSS-only, hardware-accelerated transforms
 * **Progressive Enhancement**: Core content accessible on all devices
-* **Visual Documentation**: SVG screenshots showing each layout mode
+* **Visual Documentation**: Screenshots of each layout mode
 * **Comprehensive Testing**: Checklist and browser compatibility matrix
 
 For implementation details, see:

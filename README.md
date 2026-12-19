@@ -4,7 +4,7 @@
 
 > **Note:** The metal/industrial engineering theme is used as a random example context. This template is versatile and can be easily adapted for any purpose — portfolios, small businesses, personal projects, non-profits, or any other use case by simply changing the content, images, and branding.
 
-![Version](https://img.shields.io/badge/version-0.5.1-blue.svg)
+![Version](https://img.shields.io/badge/version-0.5.2-blue.svg)
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white)
 ![SEO Optimized](https://img.shields.io/badge/SEO-Optimized-green.svg)
@@ -16,22 +16,23 @@
 
 ## ✨ Features
 
-- 🎨 **Modern Design** - Clean HTML5 structure with semantic elements and ARIA labels
+- 🎨 **Modern Design** - Photo header, paper-print gallery, fluid typography and copper accents
 - 📱 **Fully Responsive** - Adaptive layout with tablet (≤768px) and mobile (≤480px) breakpoints
-- 🧭 **Fixed Navigation Bar** - Button-style menu with dropdown for projects, stays visible while scrolling
+- 🧭 **Sticky Navigation Bar** - Menu with dropdown for projects, stays visible while scrolling
 - 🎯 **Active Page Indicator** - Current page highlighted in navigation menu
-- 📱 **Mobile Optimized** - Scaled-down navigation, headings, content, and images for smaller screens
-- 🖼️ **Interactive Gallery** - 5 metal engineering projects with paper shadow effects and rotation
-- 🎨 **Button-Style Menu** - Modern navigation with hover effects, borders, and smooth transitions
+- 📱 **Mobile Optimized** - Readable text, large touch targets and one print per row on phones
+- 🖼️ **Interactive Gallery** - 5 metal engineering projects as rotated paper prints with captions
+- ✨ **Smooth Hover Effects** - Animated menu and prints, disabled for visitors who prefer reduced motion
+- 🔐 **No External Resources** - System fonts only, no JavaScript, no tracking
 - 📂 **Dropdown Menu** - Collapsible Projects menu with all 5 project detail pages
 - ✅ **W3C Validated** - HTML5 and CSS3 pass official W3C validation with badge links in footer
 - 🏗️ **Architecture Diagrams** - 7 PlantUML diagrams documenting structure, flow, and deployment
 - 🔧 **Build Automation** - Makefile targets for diagrams, PDFs, and validation
-- � **GitHub Actions** - Automated deployment to GitHub Pages and CI for documentation
-- �📚 **Learning Resources** - Curated HTML5/CSS learning path with milestones and exercises
+- 🚀 **GitHub Actions** - Automated deployment to GitHub Pages and CI for documentation
+- 📚 **Learning Resources** - Curated HTML5/CSS learning path with milestones and exercises
 - 🔗 **Multi-Page Navigation** - Home, About, Contact, Impressum, and individual project detail pages
-- ⚙️ **Custom Branding** - Compact 32px logo in navigation bar with favicon support
-- 🎭 **Watermarked Backgrounds** - Beautiful project images as backgrounds on detail pages
+- ⚙️ **Custom Branding** - Logo and site name in navigation bar with matching favicon
+- 🎭 **Watermarked Backgrounds** - Project photos behind a paper sheet on detail pages
 - 🎨 **CSS Variable Theming** - Easy customization with centralized theme configuration
 - 🌈 **5 Ready-Made Themes** - Blue, Gray, Green, Orange, and Navy color schemes included
 - 🎨 **Dark Sepia Theme** - Warm, earthy color scheme for professional industrial look (default)
@@ -94,9 +95,9 @@ webup/
 │   │   ├── theme-system.png
 │   │   └── deployment-workflow.png
 │   └── 📁 screenshots/        # Responsive layout screenshots
-│       ├── desktop-layout.svg
-│       ├── tablet-layout.svg
-│       └── mobile-layout.svg
+│       ├── desktop-layout.jpg
+│       ├── tablet-layout.jpg
+│       └── mobile-layout.jpg
 └── 📁 html/                   # Website root
     ├── 🏠 index.html          # Homepage with project gallery
     ├── 📖 about.html          # About page (excluded from search)
@@ -114,35 +115,35 @@ webup/
     │   ├── 🎨 style.css       # Main stylesheet with CSS variables
     │   └── 📄 themes.md       # Theme variations guide
     └── 📁 images/
-        ├── ⚙️ gear.ico        # Browser favicon
-        ├── ⚙️ gear.png        # Site logo (32x32px in nav, 80x80px original)
+        ├── ⚙️ favicon.ico        # Browser favicon
+        ├── ⚙️ logo.png           # Site logo (128x128px, shown at 40px in nav)
         ├── ✅ validator-html5.svg  # HTML5 validation badge
         ├── ✅ validator-css.svg    # CSS validation badge
-        ├── 🖼️ metal1.jpg      # Gallery image 1 (placeholder)
-        ├── 🖼️ metal2.jpg      # Gallery image 2 (placeholder)
-        ├── 🖼️ metal3.jpg      # Gallery image 3 (placeholder)
-        ├── 🖼️ metal4.jpg      # Gallery image 4 (placeholder)
-        └── 🖼️ metal5.jpg      # Gallery image 5 (placeholder)
+        ├── 🖼️ metal_01.jpeg      # Gallery image 1 (placeholder)
+        ├── 🖼️ metal_02.jpeg      # Gallery image 2 (placeholder)
+        ├── 🖼️ metal_03.jpeg      # Gallery image 3 (placeholder)
+        ├── 🖼️ metal_04.jpeg      # Gallery image 4 (placeholder)
+        └── 🖼️ metal_05.jpeg      # Gallery image 5 (placeholder)
 ```
 
 ---
 
 ## 🧭 Navigation Features
 
-### Fixed Top Navigation Bar
+### Sticky Top Navigation Bar
 - **Always Visible**: Navigation stays at the top while scrolling
-- **Compact Logo**: 32px logo on the left side of the nav bar
-- **Button-Style Menu Items**: Modern appearance with hover effects and borders
-- **Active Page Highlighting**: Current page shown with background and border styling
+- **Branding**: 40px logo and site name on the left side of the nav bar
+- **Menu Items**: 44px high with a copper underline that grows on hover
+- **Active Page Highlighting**: The underline stays visible on the current page
 - **Dropdown Menu**: "Projects" button reveals links to all 5 project detail pages
 - **Keyboard Accessible**: Full keyboard navigation and focus management
-- **Responsive**: Scales down on tablet (28px logo, smaller buttons) and mobile (24px logo, compact layout)
+- **Skip Link**: Keyboard users can jump straight to the content
 
 ### Responsive Behavior
 The navigation adapts to different screen sizes:
-- **Desktop (>768px)**: Full-size nav with 32px logo, standard button padding
-- **Tablet (≤768px)**: Reduced to 28px logo, smaller gaps, 40px top margin
-- **Mobile (≤480px)**: Compact 24px logo, minimal spacing, 32px top margin
+- **Desktop (>768px)**: 64px high with 40px logo
+- **Tablet (≤768px)**: 56px high with 34px logo and tighter spacing
+- **Mobile (≤480px)**: Logo without site name, all menu items stay visible
 
 ---
 
@@ -152,7 +153,7 @@ The navigation adapts to different screen sizes:
 
 **The current images in the `html/images/` folder are placeholders and must be replaced before commercial use.**
 
-- Replace `metal1.jpg` through `metal5.jpg` with your own photos or properly licensed images
+- Replace `metal_01.jpeg` through `metal_05.jpeg` with your own photos or properly licensed images
 - The metal industry theme is just a random example — adapt the content for your actual project (portfolio, business, blog, showcase, etc.)
 - Ensure you have the rights to use all images on your website
 - Consider using:
@@ -205,35 +206,30 @@ Then open `http://localhost:8000` in your browser.
 
 ---
 
-## � Responsive Design
+## 📱 Responsive Design
 
 The website is fully responsive with three optimized layout modes:
 
 ### Desktop (>768px)
-- Full-size navigation with 32px logo
-- Multi-column gallery with rotation effects
-- 250px image boxes with generous spacing
-- Complete visual experience
+- Photo header with title and buttons
+- Gallery with rotated 280px prints, three and two per row
+- Text and photo prints side by side
 
 ### Tablet (≤768px)
-- Scaled navigation with 28px logo
-- 2-column auto-fit gallery grid
-- 180px image boxes with reduced spacing
-- Optimized typography (0.95rem)
+- Compact navigation with 34px logo
+- Gallery with two 240px prints per row
+- Text and photo prints stacked
 
 ### Mobile (≤480px)
-- Compact navigation with 24px logo
-- Single-column centered gallery
-- 140px image boxes, minimal spacing
-- No rotation effects for cleaner look
-- Right-aligned dropdown menu
-- Stacked footer badges
+- Navigation without the site name
+- One straight print per row
+- Body text stays at 16px
 
 **📸 See detailed layouts with screenshots**: `docs/responsive-design.adoc`
 
 ---
 
-## �🔧 Build & Validation
+## 🔧 Build & Validation
 
 ### Build Documentation and Diagrams
 
@@ -266,7 +262,7 @@ See `docs/BUILD.adoc` for detailed build instructions and prerequisites.
 
 ### W3C Validation
 
-Every page includes W3C validator badges in the footer. Click them to validate:
+Every page includes W3C validator badges in the footer. They check the page you are on, so they only work on the published website, not on `localhost` or local files:
 - **HTML5**: Uses Nu HTML Checker
 - **CSS3**: Uses Jigsaw CSS Validator
 
@@ -331,14 +327,16 @@ The website now uses CSS variables for easy theming! Edit `html/css/style.css`:
     /* Change these variables to customize your theme */
     --color-primary: #3d2f21;        /* Header/footer/nav background */
     --color-background: #f4f4f4;     /* Content background */
+    --color-accent: #8a5522;         /* Links and details on light areas */
+    --color-accent-light: #d9a468;   /* Buttons and details on dark areas */
     --color-text-dark: #333;         /* Main text color */
     --spacing-md: 40px;              /* Adjust spacing */
-    --image-size: 250px;             /* Gallery image size (180px tablet, 140px mobile) */
+    --image-size: 280px;             /* Gallery image size (240px tablet, full width mobile) */
     
     /* Responsive breakpoints automatically adjust:
-       - Navigation: 32px → 28px → 24px logo
-       - Images: 250px → 180px → 140px boxes
-       - Typography: Scaled down at 768px and 480px
+       - Logo: 40px → 34px
+       - Images: 280px → 240px → full width
+       - Headings: scale fluidly with the screen width
     */
 }
 ```
@@ -372,10 +370,10 @@ header, footer {
 **⚠️ IMPORTANT: Replace placeholder images before publishing**
 
 1. Add your own images or properly licensed images to `html/images/`
-2. Use the same filenames (`metal1.jpg` through `metal5.jpg`) or update references
+2. Use the same filenames (`metal_01.jpeg` through `metal_05.jpeg`) or update references
 3. Update the image references in `html/index.html` if needed
 4. Ensure image names match in the corresponding `imageX.html` pages
-5. Recommended size: 250x250px or larger (maintains aspect ratio with `object-fit: cover`)
+5. Recommended size: 1200px wide or larger, compressed for the web (cropped with `object-fit: cover`)
 6. Keep documentation of image sources and licenses
 
 **Image Sources:**
@@ -405,15 +403,15 @@ Update meta tags in each HTML file:
 ## 🎯 Key Features Explained
 
 ### 📸 Interactive Project Gallery
-- 5 projects displayed with paper-like shadow effects
+- 5 projects displayed as paper prints with captions
 - Each image rotates slightly toward the center for visual interest
 - Smooth hover effects with scale and rotation
 - Click images to view detailed project pages with watermarked backgrounds
 
 ### 🎨 Professional Styling
-- **Header**: Dark sepia background with fixed gear logo
+- **Header**: Photo header on the homepage, dark sepia title header on all other pages
 - **Content**: Flexible layout with clean typography
-- **Footer**: Fixed at bottom of viewport with impressum link
+- **Footer**: Copyright, links and validator badges
 - **Navigation**: Responsive menu with hover effects and ARIA labels
 
 ### ♿ Accessibility Features
@@ -469,13 +467,13 @@ Home (index.html)
 The stylesheet is organized into clear sections with CSS variables:
 - **CSS Variables** - Centralized theme configuration
 - **Global Styles** - Base resets and typography
-- **Header Styles** - Navigation and branding area
-- **Logo Styles** - Brand logo positioning
-- **Navigation Styles** - Menu and links
-- **Content Area Styles** - Main content layout
+- **Top Navigation Bar** - Logo, menu and dropdown
+- **Header Styles** - Hero and buttons
+- **Content Area Styles** - Two-column layouts, paper sheet, previous/next links
 - **Watermark Background Styles** - Background overlays
 - **Image Gallery Styles** - Project gallery effects
 - **Footer Styles** - Bottom section
+- **Media Queries** - Tablet, mobile and reduced motion
 
 All colors, spacing, and sizes use CSS variables for easy customization!
 
@@ -489,9 +487,17 @@ All colors, spacing, and sizes use CSS variables for easy customization!
 
 ---
 
-## � Version History
+## 📅 Version History
 
-### v0.5.1 (Current - November 13, 2025)
+### v0.5.2 (Current - December 19, 2026)
+- Redesigned layout: photo header, captioned prints, paper-sheet project pages, fluid typography
+- New gallery and watermark photos (`metal_01.jpeg` to `metal_05.jpeg`)
+- New brand logo in the navigation bar and matching multi-size favicon
+- Descriptive alt text for the gallery images
+- Smoother hover effects for the menu and gallery images
+- Dummy text sections on the homepage and on project pages 2 and 4
+
+### v0.5.1 (November 13, 2025)
 - Added GitHub Actions workflows for automated deployment
 - Fixed build and deployment issues
 - Equal gallery spacing (top and bottom margins)
@@ -505,10 +511,10 @@ All colors, spacing, and sizes use CSS variables for easy customization!
 - 🖼️ 5-project gallery with paper shadows and rotation effects
 - ✅ W3C validated HTML5 and CSS3 with interactive validator badges in footer
 - 🏗️ Architecture documentation with 7 PlantUML diagrams (project structure, HTML, CSS, navigation, SEO, theming, deployment)
-- � Diagrams gallery (diagrams.adoc) with thumbnail index and full-size views
+- 🖼️ Diagrams gallery (diagrams.adoc) with thumbnail index and full-size views
 - 🔧 Build automation via Makefile (diagrams, PDFs, validation)
 - 📚 Learning guide (learning.adoc) with curated HTML5/CSS resources and milestones
-- �📱 Responsive design for all devices
+- 📱 Responsive design for all devices
 - ⚙️ Custom gear logo and favicon
 - ♿ Full accessibility features with ARIA labels and semantic HTML (`<figure>`, `<figcaption>`)
 - 🔍 SEO optimized with meta tags, keywords, and sitemap.xml
@@ -526,7 +532,7 @@ All colors, spacing, and sizes use CSS variables for easy customization!
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
 
-**⚠️ Image Licensing Notice:** The placeholder images (metal1-5.jpg, gear.png, gear.ico) are NOT covered by the MIT License and must be replaced with properly licensed images before commercial use.
+**⚠️ Image Licensing Notice:** The placeholder images (metal_01-05.jpeg, logo.png, favicon.ico) are NOT covered by the MIT License and must be replaced with properly licensed images before commercial use.
 
 ---
 
