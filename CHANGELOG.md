@@ -5,6 +5,24 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+- Link to the live website in the documentation
+
+### Changed
+- Architecture diagrams redrawn in Mermaid (`docs/diagrams/*.mmd`) to match the current pages, styles and deployment
+- `make diagrams`, `make docker-diagrams` and `build.yml` use the Mermaid CLI instead of PlantUML and Graphviz
+- PDFs are rebuilt when a diagram changes
+
+### Fixed
+- Installation steps and project structure in `docs/index.adoc`
+- References to the deleted release branch
+- Broken README link in the responsive guide and check marks that were missing in the PDFs
+
+### Removed
+- PlantUML sources
+
 ## [0.5.2] - 2026-12-19
 
 ### Added

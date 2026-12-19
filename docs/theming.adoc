@@ -350,11 +350,11 @@ Example contrast check:
 [source,css]
 ----
 /* Good contrast */
---color-text-dark: #333;        /* On #f4f4f4 background = 11.49:1 ✓ */
---color-text-medium: #595959;   /* On #f4f4f4 background = 6.37:1 ✓ */
+--color-text-dark: #333;        /* On #f4f4f4 background = 11.49:1, good */
+--color-text-medium: #595959;   /* On #f4f4f4 background = 6.37:1, good */
 
 /* Poor contrast - avoid */
---color-text-light: #ddd;       /* On #f4f4f4 background = 1.2:1 ✗ */
+--color-text-light: #ddd;       /* On #f4f4f4 background = 1.2:1, too low */
 ----
 
 == Tips and Best Practices

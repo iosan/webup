@@ -21,7 +21,7 @@ Welcome to the WebUp Industrial Engineering documentation.
 *PDF Format:*
 
 * link:index.pdf[Main Documentation (PDF)] - Complete project documentation
-* link:responsive-design.pdf[Responsive Design Guide (PDF)] - Layout modes (convert if needed)
+* link:responsive-design.pdf[Responsive Design Guide (PDF)] - Layout modes with screenshots
 * link:theming.pdf[CSS Theming Guide (PDF)] - Theme customization guide
 * link:deployment.pdf[Deployment Guide (PDF)] - Deployment instructions
 * link:quick-reference.pdf[Quick Reference Card (PDF)] - Fast lookup guide
@@ -31,7 +31,7 @@ Welcome to the WebUp Industrial Engineering documentation.
 
 === Architecture Diagrams
 
-Diagrams are generated with PlantUML. Browse the rendered images here:
+Diagrams are generated with Mermaid. Browse the rendered images here:
 
 * link:images/project-structure.png[Project Structure]
 * link:images/html-structure.png[HTML Skeleton]
@@ -49,7 +49,7 @@ See also: link:diagrams.adoc[Architecture Diagrams Gallery] for a consolidated v
 
 Generate diagrams and PDFs with the Makefile from the project root:
 
-- `make diagrams` → Render PlantUML to `docs/images/*.png`
+- `make diagrams` → Render Mermaid to `+docs/images/*.png+`
 - `make pdfs` → Build PDFs for all docs (including `learning.adoc`)
 - `make docs` → Both diagrams and PDFs
 
@@ -62,6 +62,7 @@ See link:BUILD.adoc[BUILD.adoc] for full instructions and prerequisites.
 
 === Quick Links
 
+* https://iosan.github.io/webup/[Live Website]
 * https://github.com/iosan/webup[GitHub Repository]
 * link:../README.md[README]
 * link:../CHANGELOG.md[Changelog]
@@ -73,7 +74,7 @@ See link:BUILD.adoc[BUILD.adoc] for full instructions and prerequisites.
 Version:: 0.5.2
 Last Updated:: December 19, 2026
 Author:: iosan
-Branch:: v0.5.2
+Branch:: master
 
 ---
 

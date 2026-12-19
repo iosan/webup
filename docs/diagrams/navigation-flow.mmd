@@ -1,0 +1,24 @@
+%% How visitors move between the pages
+flowchart LR
+    nav["Top navigation<br>on every page"]:::accent
+    foot["Footer<br>on every page"]:::accent
+
+    home["Homepage<br>index.html"]:::dark
+    about["About<br>about.html"]
+    contact["Contact<br>contact.html"]
+    impressum["Impressum<br>impressum.html"]
+
+    projects["Project pages<br>image1.html to image5.html<br>linked with previous and next"]
+
+    nav --> home
+    nav -->|"Projects dropdown"| projects
+    nav --> about
+    nav --> contact
+    foot --> about
+    foot --> contact
+    foot --> impressum
+    home <-->|"gallery prints"| projects
+    home -->|"Contact us button"| contact
+
+    classDef dark fill:#3d2f21,stroke:#3d2f21,color:#ffffff
+    classDef accent fill:#d9a468,stroke:#8a5522,color:#333333

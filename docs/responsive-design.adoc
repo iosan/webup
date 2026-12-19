@@ -231,16 +231,16 @@ Test responsive layouts using browser developer tools:
 
 === Responsive Checklist
 
-✓ Navigation items don't wrap or overflow +
-✓ Dropdown menu stays within viewport +
-✓ Images scale proportionally +
-✓ Text remains readable at all sizes +
-✓ Touch targets are at least 44×44px +
-✓ Footer content doesn't overflow +
-✓ No horizontal scrolling +
-✓ Hover effects work (desktop) or are disabled (mobile) +
-✓ Active page indicator visible +
-✓ Logo and branding clear at all sizes
+* [ ] Navigation items don't wrap or overflow
+* [ ] Dropdown menu stays within viewport
+* [ ] Images scale proportionally
+* [ ] Text remains readable at all sizes
+* [ ] Touch targets are at least 44×44px
+* [ ] Footer content doesn't overflow
+* [ ] No horizontal scrolling
+* [ ] Hover effects work (desktop) or are disabled (mobile)
+* [ ] Active page indicator visible
+* [ ] Logo and branding clear at all sizes
 
 == Performance Considerations
 
@@ -300,32 +300,32 @@ Gallery images are loaded lazily and have fixed `width` and `height` attributes,
 
 === Tested Browsers
 
-* Chrome 90+ ✓
-* Firefox 88+ ✓
-* Safari 14+ ✓
-* Edge 90+ ✓
-* Mobile Safari (iOS 12+) ✓
-* Chrome Mobile (Android 8+) ✓
+* Chrome 90+
+* Firefox 88+
+* Safari 14+
+* Edge 90+
+* Mobile Safari (iOS 12+)
+* Chrome Mobile (Android 8+)
 
 == Best Practices
 
 === Do's
 
-* ✓ Test on real devices when possible
-* ✓ Use relative units (rem, %, vw) where appropriate
-* ✓ Maintain aspect ratios for images
-* ✓ Keep touch targets large enough (44×44px minimum)
-* ✓ Ensure adequate color contrast at all sizes
-* ✓ Test with browser zoom (125%, 150%)
+* Test on real devices when possible
+* Use relative units (rem, %, vw) where appropriate
+* Maintain aspect ratios for images
+* Keep touch targets large enough (44×44px minimum)
+* Ensure adequate color contrast at all sizes
+* Test with browser zoom (125%, 150%)
 
 === Don'ts
 
-* ✗ Don't rely solely on emulators
-* ✗ Don't use fixed pixel widths for text containers
-* ✗ Don't hide important content on mobile
-* ✗ Don't use small fonts (<16px for body text)
-* ✗ Don't ignore landscape orientation
-* ✗ Don't forget to test slow connections
+* Don't rely solely on emulators
+* Don't use fixed pixel widths for text containers
+* Don't hide important content on mobile
+* Don't use small fonts (<16px for body text)
+* Don't ignore landscape orientation
+* Don't forget to test slow connections
 
 == Future Enhancements
 
@@ -371,7 +371,7 @@ The WebUp responsive design system provides:
 
 For implementation details, see:
 
-* link:../README.adoc[Main README]
+* link:../README.md[Main README]
 * link:index.adoc[Full Documentation]
 * link:quick-reference.adoc[Quick Reference]
 * link:theming.adoc[CSS Theming Guide]

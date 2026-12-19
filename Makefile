@@ -1,10 +1,10 @@
 # WebUp build automation for docs and diagrams
 
 # Requirements (local):
-#  - plantuml (and graphviz)
+#  - mmdc, the Mermaid CLI (npm install -g @mermaid-js/mermaid-cli)
 #  - asciidoctor-pdf (Ruby gem)
 # Optional via Docker:
-#  - docker (uses asciidoctor/docker-asciidoctor and plantuml/plantuml)
+#  - docker (uses asciidoctor/docker-asciidoctor and mermaid-cli)
 
 SHELL := /bin/bash
 
@@ -17,8 +17,12 @@ ADOC_ALL := $(wildcard $(DOCS_DIR)/*.adoc)
 ADOC_SOURCES := $(filter-out $(DOCS_DIR)/README.adoc,$(ADOC_ALL))
 PDFS := $(patsubst $(DOCS_DIR)/%.adoc,$(DOCS_DIR)/%.pdf,$(ADOC_SOURCES))
 
-PUML_SOURCES := $(wildcard $(DIAGRAMS_SRC_DIR)/*.puml)
-DIAGRAM_PNGS := $(patsubst $(DIAGRAMS_SRC_DIR)/%.puml,$(DIAGRAMS_OUT_DIR)/%.png,$(PUML_SOURCES))
+# Mermaid CLI, can be overridden: make diagrams MMDC=/path/to/mmdc
+MMDC ?= mmdc
+MMDC_CONFIG := $(DIAGRAMS_SRC_DIR)/mermaid-config.json
+MMDC_PUPPETEER := $(DIAGRAMS_SRC_DIR)/puppeteer-config.json
+MMD_SOURCES := $(wildcard $(DIAGRAMS_SRC_DIR)/*.mmd)
+DIAGRAM_PNGS := $(patsubst $(DIAGRAMS_SRC_DIR)/%.mmd,$(DIAGRAMS_OUT_DIR)/%.png,$(MMD_SOURCES))
 
 .PHONY: all docs diagrams pdfs clean clean-diagrams clean-pdfs docker-diagrams docker-pdfs
 .PHONY: validate-html validate-css validate-all
@@ -28,27 +32,29 @@ all: docs
 # Build everything (diagrams + PDFs)
 docs: diagrams pdfs
 
-# Render PlantUML to PNGs
+# Render Mermaid to PNGs
 diagrams: $(DIAGRAM_PNGS)
 
-$(DIAGRAMS_OUT_DIR)/%.png: $(DIAGRAMS_SRC_DIR)/%.puml
+$(DIAGRAMS_OUT_DIR)/%.png: $(DIAGRAMS_SRC_DIR)/%.mmd $(MMDC_CONFIG)
 	@mkdir -p $(DIAGRAMS_OUT_DIR)
-	@echo "[PlantUML] Rendering $< -> $@"
-	@cd $(DIAGRAMS_SRC_DIR) && plantuml -tpng -o ../images $(notdir $<)
+	@echo "[Mermaid] Rendering $< -> $@"
+	@$(MMDC) -q -w 1600 -s 2 -b white -c $(MMDC_CONFIG) -p $(MMDC_PUPPETEER) -i $< -o $@
 
 # Build PDFs for all AsciiDoc files (except docs/README.adoc)
 pdfs: $(PDFS)
 
-$(DOCS_DIR)/%.pdf: $(DOCS_DIR)/%.adoc
+$(DOCS_DIR)/%.pdf: $(DOCS_DIR)/%.adoc $(DIAGRAM_PNGS)
 	@echo "[Asciidoctor PDF] Building $< -> $@"
 	@cd $(DOCS_DIR) && asciidoctor-pdf -a toc -a icons=font $(notdir $<)
 
-# Optional: Build diagrams using Docker (no local PlantUML/Graphviz required)
+# Optional: Build diagrams using Docker (no local Mermaid CLI required)
 docker-diagrams:
 	@mkdir -p $(DIAGRAMS_OUT_DIR)
-	@echo "[Docker/PlantUML] Rendering diagrams to $(DIAGRAMS_OUT_DIR)"
-	@docker run --rm -v "$$PWD/$(DOCS_DIR):/docs" -w /docs/diagrams plantuml/plantuml:latest \
-		plantuml -tpng -o ../images *.puml
+	@echo "[Docker/Mermaid] Rendering diagrams to $(DIAGRAMS_OUT_DIR)"
+	@for f in $(notdir $(basename $(MMD_SOURCES))); do \
+	  docker run --rm -u "$$(id -u):$$(id -g)" -v "$$PWD/$(DOCS_DIR):/data" ghcr.io/mermaid-js/mermaid-cli/mermaid-cli \
+	    -q -w 1600 -s 2 -b white -c diagrams/mermaid-config.json -i diagrams/$$f.mmd -o images/$$f.png || exit 1; \
+	done
 
 # Optional: Build PDFs using Docker Asciidoctor image
 docker-pdfs:

@@ -11,7 +11,7 @@ Last update: 2026/12/19
 Version: 0.5.2
 Standards: HTML5, CSS3, Accessibility (WCAG)
 Components: Semantic HTML, Responsive CSS, SEO Optimization, Sticky Navigation, Dropdown Menu
-Software: VS Code, Git, GIMP, PlantUML, AsciiDoctor
+Software: VS Code, Git, GIMP, Mermaid, AsciiDoctor
 Languages: HTML, CSS
 Design: Industrial Metal Engineering Theme (Adaptable Template)
 Color Scheme: Dark Sepia (#3d2f21) with Copper (#8a5522, #d9a468) and Light Gray (#f4f4f4)

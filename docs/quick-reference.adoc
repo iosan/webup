@@ -14,6 +14,7 @@ toc::[]
 |Author |iosan
 |License |MIT License
 |Repository |https://github.com/iosan/webup
+|Live website |https://iosan.github.io/webup/
 |===
 
 == File Structure Quick Reference
@@ -269,23 +270,23 @@ engineering, fabrication, cnc
 
 |index.html
 |Homepage with gallery
-|✓ Yes
+|Yes
 
 |image1-5.html
 |Project details
-|✓ Yes
+|Yes
 
 |about.html
 |Company info
-|✗ No (noindex)
+|No (noindex)
 
 |contact.html
 |Contact information
-|✗ No (noindex)
+|No (noindex)
 
 |impressum.html
 |Legal notice
-|✗ No (noindex)
+|No (noindex)
 |===
 
 == Browser Support
@@ -458,7 +459,7 @@ Build command: (none)
 
 * Repository: https://github.com/iosan/webup
 * Issues: https://github.com/iosan/webup/issues
-* Branch: v0.5.2
+* Branch: master
 * License: MIT
 
 == Image Licensing Warning
