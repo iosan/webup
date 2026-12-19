@@ -44,6 +44,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 - Variable `--logo-position-left` and class `.sr-only` (no longer used)
 - Release notes of version 0.5.1
+- Workflow `static.yml`, which published the whole repository in addition to `deploy.yml`
 - Old images `metal1.jpg` to `metal5.jpg`, `gear.png` and `gear.ico`
 
 ## [0.5.1] - 2025-11-13
