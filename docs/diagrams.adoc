@@ -7,7 +7,8 @@ v0.5.2, 2026-12-19
 :icons: font
 :imagesdir: images
 
-This gallery brings all architecture diagrams into one place. Each diagram is maintained as PlantUML (`docs/diagrams/*.puml`) and rendered to PNG (`docs/images/*.png`). See link:BUILD.adoc[BUILD.adoc] for how to regenerate them.
+This gallery brings all architecture diagrams into one place. Each diagram is maintained as Mermaid (`+docs/diagrams/*.mmd+`) and rendered to PNG (`+docs/images/*.png+`). See link:BUILD.adoc[BUILD.adoc] for how to regenerate them.
+
 == Thumbnail index
 
 Click a thumbnail to jump to the full-size diagram below.
@@ -29,24 +30,26 @@ Click a thumbnail to jump to the full-size diagram below.
 == Repository Layout
 [[project-structure]]
 .Project Structure
-image::project-structure.png[Project structure overview,align=center]
+image::project-structure.png[Project structure overview,align=center,pdfwidth=62%]
 Explains top-level files and the split between documentation (`docs/`) and website assets (`html/`).
 
 == HTML and Navigation
 [[html-structure]]
 .Semantic HTML Skeleton
-image::html-structure.png[Semantic HTML layout,align=center]
-Shared, accessible page structure: header → main → footer.
+image::html-structure.png[Semantic HTML layout,align=center,pdfwidth=62%]
+Shared, accessible page structure: skip link → navigation → header → main → footer.
+
 [[navigation-flow]]
 .Navigation Flow
 image::navigation-flow.png[Page-to-page navigation flow,align=center]
-Shows how users move from the homepage gallery to detail pages; private pages remain accessible but excluded from search.
+Shows how users move between the pages with the menu, the gallery prints and the previous/next links.
 
 == CSS and Theming
 [[css-architecture]]
 .CSS Architecture
 image::css-architecture.png[CSS tokens and style sections,align=center]
 Design tokens in :root feed each style layer for consistency and easy theme switching.
+
 [[theme-system]]
 .Theme System
 image::theme-system.png[Theme extension points,align=center]
@@ -55,19 +58,21 @@ Demonstrates how alternative color palettes can be applied via custom properties
 == SEO, Privacy, and Deployment
 [[seo-architecture]]
 .SEO & Privacy Architecture
-image::seo-architecture.png[Indexing and exclusion,align=center]
+image::seo-architecture.png[Indexing and exclusion,align=center,pdfwidth=75%]
 Combines meta robots directives, robots.txt, and sitemap.xml to control search engine visibility.
+
 [[deployment-workflow]]
 .Deployment Workflow
-image::deployment-workflow.png[Static deployment stages,align=center]
-From local authoring to CDN delivery across common static hosting platforms.
+image::deployment-workflow.png[Static deployment stages,align=center,pdfwidth=62%]
+From a local change through the pull request to the published website, with alternative hosting options.
 
 == Sources and Regeneration
 
-All diagrams are maintained as PlantUML:
+All diagrams are maintained as Mermaid:
 
-* Sources: `docs/diagrams/*.puml`
-* Rendered images: `docs/images/*.png`
+* Sources: `+docs/diagrams/*.mmd+`
+* Colors and fonts: `docs/diagrams/mermaid-config.json`
+* Rendered images: `+docs/images/*.png+`
 
 Regenerate with either local tools or Docker. From the project root:
 

@@ -5,20 +5,40 @@ This guide explains how to generate the architecture diagrams and PDF documents 
 
 == What you can build
 
-- PlantUML diagrams → `docs/images/*.png`
+- Mermaid diagrams → `+docs/images/*.png+`
 - AsciiDoc → PDF for:
-  - `index.adoc`, `theming.adoc`, `deployment.adoc`, `quick-reference.adoc`, `learning.adoc`
+  - `index.adoc`, `theming.adoc`, `deployment.adoc`, `quick-reference.adoc`, `learning.adoc`, `responsive-design.adoc`, `diagrams.adoc`, `BUILD.adoc`
 
 == Option A: Local tools
 
 Install:
 
-- PlantUML and Graphviz (`dot`)
-- Asciidoctor PDF (`gem install asciidoctor-pdf`)
+- Node.js 22 or newer and the Mermaid CLI
+- Ruby and Asciidoctor PDF
+
+[source,bash]
+----
+npm install -g @mermaid-js/mermaid-cli
+gem install asciidoctor-pdf
+----
+
+If npm reports missing permissions, install the Mermaid CLI into your home folder. `~/.local/bin` must be in your `PATH`:
+
+[source,bash]
+----
+npm install -g --prefix ~/.local @mermaid-js/mermaid-cli
+----
+
+On Ubuntu you can use the snap package instead. It brings its own Chrome and does not need Node.js:
+
+[source,bash]
+----
+sudo snap install mermaid-cli
+----
 
 Then run from the project root:
 
-- `make diagrams` → renders all `docs/diagrams/*.puml` to `docs/images/*.png`
+- `make diagrams` → renders all `+docs/diagrams/*.mmd+` to `+docs/images/*.png+`
 - `make pdfs` → builds PDFs for all docs (excludes `docs/README.adoc`)
 - `make docs` → both diagrams and PDFs
 
@@ -26,22 +46,26 @@ Then run from the project root:
 
 Requires Docker. From the project root:
 
-- `make docker-diagrams` → renders diagrams using `plantuml/plantuml`
+- `make docker-diagrams` → renders diagrams using the official Mermaid CLI image
 - `make docker-pdfs` → builds PDFs using `asciidoctor/docker-asciidoctor`
 
 == Cleaning generated files
 
-- `make clean-diagrams` → removes generated `docs/images/*.png`
-- `make clean-pdfs` → removes `docs/*.pdf`
+- `make clean-diagrams` → removes generated `+docs/images/*.png+`
+- `make clean-pdfs` → removes `+docs/*.pdf+`
 - `make clean` → both
 
 == Notes
 
 - The docs include `:imagesdir:` declarations where needed. If adding new docs, consider setting `:imagesdir: images` at the top to ensure image paths resolve in both HTML and PDF.
-- If your PlantUML version complains about unsupported elements, stick to basic elements (rectangle, note, cloud) as used here.
+- Colors and fonts of all diagrams are set in `docs/diagrams/mermaid-config.json`.
+- The Mermaid CLI renders with a headless Chrome. `docs/diagrams/puppeteer-config.json` starts it without its sandbox, because Ubuntu blocks the sandbox for normal users. Only render diagrams you trust.
+- Mermaid CLI 11 (snap) and 12 (npm) both work. Lines and shadows look slightly different.
+- GitHub shows `.mmd` files as diagrams, so you can preview them without any tools.
 - PDF rendering supports tables of contents and font icons by default; customize flags in the Makefile if needed.
-- To validate locally without deploying, use the Makefile targets:
-+ `make validate-html` – POST each HTML file to W3C Nu validator (remote).
-+ `make validate-css` – Sends CSS to W3C Jigsaw service.
-+ `make validate-all` – Runs both.
+- To validate without deploying, use the Makefile targets (they need network access):
+* `make validate-html` – POST each HTML file to W3C Nu validator (remote).
+* `make validate-css` – Sends CSS to W3C Jigsaw service.
+* `make validate-all` – Runs both.
+- No output can also mean that W3C did not answer. If in doubt, check in a browser.
 - If the HTML validator rate-limits or shows a challenge page, wait and retry or validate pages individually in a browser.

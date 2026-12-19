@@ -18,7 +18,7 @@ WebUp is a professional HTML5/CSS3 website designed for industrial engineering c
 
 .Key Features
 * Fully responsive design with mobile (≤480px) and tablet (≤768px) breakpoints
-* Fixed navigation bar with button-style menu and dropdown
+* Sticky navigation bar with dropdown menu
 * Active page indicators in navigation
 * Accessibility compliant (WCAG standards)
 * SEO optimized with meta tags and sitemap
@@ -43,12 +43,9 @@ WebUp is a professional HTML5/CSS3 website designed for industrial engineering c
 |3 breakpoints: Desktop (>768px), Tablet (≤768px), Mobile (≤480px)
 
 |Git
-|Version control on branch v0.5.2
+|Version control on branch master
 
-|PlantUML
-|Architecture diagram generation
-
-|PlantUML
+|Mermaid
 |Architecture diagram generation
 |===
 
@@ -71,23 +68,16 @@ For detailed responsive layout information with visual examples, see link:respon
 +
 [source,bash]
 ----
+git clone https://github.com/iosan/webup.git
 cd webup
 ----
 
-. Switch to the v0.5.2 branch:
+. Start a local web server:
 +
-[source,bash]
-----
-git checkout v0.5.2
-----
-
-+
-image::project-structure.png[Project structure overview,align=center]
-
 [source,bash]
 ----
 cd html
-python -m http.server 8000
+python3 -m http.server 8000
 ----
 
 . Navigate to http://localhost:8000
@@ -98,23 +88,24 @@ Open any HTML file in the `html/` directory directly in your browser. No build p
 
 == Project Structure
 
-image::html-structure.png[Semantic HTML layout,align=center]
-
-=== Navigation Flow
-
-image::navigation-flow.png[Page-to-page navigation flow,align=center]
+image::project-structure.png[Project structure overview,align=center,pdfwidth=62%]
 
 [source,text]
+----
 webup/
-├── .git/                      # Git repository
+├── .github/workflows/         # GitHub Actions (deploy.yml, build.yml)
 ├── .gitignore                 # Git ignore patterns
-├── .venv/                     # Python virtual environment
 ├── LICENSE                    # MIT License
+├── Makefile                   # Builds diagrams and PDFs
 ├── README.md                  # Project readme
 ├── CHANGELOG.md               # Version history
+├── RELEASE-0.5.2.md           # Release notes
 ├── CONTRIBUTING.md            # Contribution guidelines
 ├── docs/                      # Documentation folder
-│   └── index.adoc            # This documentation
+│   ├── *.adoc, *.pdf          # Guides and PDF versions
+│   ├── diagrams/              # Mermaid sources
+│   ├── images/                # Rendered diagrams
+│   └── screenshots/           # Desktop, tablet, mobile
 └── html/                      # Website root
     ├── index.html            # Homepage
     ├── about.html            # About page (noindex)
@@ -143,12 +134,8 @@ webup/
 
 == Architecture Overview
 
-=== Project Structure Diagram
-image::project-structure.png[Repository layout,align=center]
-The diagram shows top-level files (licensing, meta, documentation) and the split between `docs/` and `html/` application assets.
-
 === Semantic HTML Skeleton
-image::html-structure.png[Semantic HTML layout,align=center]
+image::html-structure.png[Semantic HTML layout,align=center,pdfwidth=62%]
 Every page shares the same accessible structure: skip link, `<nav>` (logo + menu), `<header>` (page title), `<main>` (content), `<footer>` (copyright, links and validator badges).
 
 === CSS Variable & Layer Architecture
@@ -157,10 +144,10 @@ Central design tokens in `:root` flow into each style section enabling rapid the
 
 === Navigation Flow
 image::navigation-flow.png[User navigation paths,align=center]
-Public gallery drives traffic into project detail pages; private (noindex) informational pages and impressum remain excluded from search but reachable via global nav/footer.
+Public gallery drives traffic into project detail pages; private (noindex) informational pages and impressum remain excluded from search but reachable via the menu and footer.
 
 === SEO & Privacy Architecture
-image::seo-architecture.png[Indexing and exclusion,align=center]
+image::seo-architecture.png[Indexing and exclusion,align=center,pdfwidth=75%]
 `robots.txt` and meta robots directives gate crawlers; `sitemap.xml` lists only public pages ensuring controlled search surface.
 
 === Theme System Overview
@@ -168,8 +155,8 @@ image::theme-system.png[Theme extension points,align=center]
 Core tokens allow swapping palettes (industrial sepia → alternative themes) without structural CSS changes.
 
 === Deployment Workflow
-image::deployment-workflow.png[Static deployment stages,align=center]
-Local authoring → version control → optional CI → static host (GitHub Pages/Netlify/Vercel) → CDN delivery.
+image::deployment-workflow.png[Static deployment stages,align=center,pdfwidth=62%]
+Local change → pull request with build check → merge into `master` → `deploy.yml` publishes `html/` to GitHub Pages. Netlify, Vercel or your own server are alternatives.
 
 [TIP]
 ====
@@ -393,7 +380,7 @@ Search engine optimization includes:
 * Proper page titles
 * Author attribution
 
-image::seo-architecture.png[SEO and privacy architecture,align=center]
+image::seo-architecture.png[SEO and privacy architecture,align=center,pdfwidth=75%]
 
 === Privacy Compliance
 
@@ -551,16 +538,16 @@ Header set Referrer-Policy "strict-origin-when-cross-origin"
 ====
 Before deploying to production:
 
-. ✓ Replace placeholder images with licensed images
-. ✓ Update impressum.html with actual company information
-. ✓ Change domain in sitemap.xml
-. ✓ Test all links and navigation
-. ✓ Validate HTML (https://validator.w3.org/)
-. ✓ Validate CSS (https://jigsaw.w3.org/css-validator/)
-. ✓ Test accessibility (https://wave.webaim.org/)
-. ✓ Test on multiple browsers and devices
-. ✓ Check mobile responsiveness
-. ✓ Verify robots.txt configuration
+. Replace placeholder images with licensed images
+. Update impressum.html with actual company information
+. Change domain in sitemap.xml
+. Test all links and navigation
+. Validate HTML (https://validator.w3.org/)
+. Validate CSS (https://jigsaw.w3.org/css-validator/)
+. Test accessibility (https://wave.webaim.org/)
+. Test on multiple browsers and devices
+. Check mobile responsiveness
+. Verify robots.txt configuration
 ====
 
 == Maintenance
@@ -666,7 +653,7 @@ The placeholder images (metal_01-05.jpeg, logo.png, favicon.ico) are NOT covered
 
 * GitHub Issues: https://github.com/iosan/webup/issues
 * Repository: https://github.com/iosan/webup
-* Branch: v0.5.2
+* Branch: master
 
 == Appendix
 

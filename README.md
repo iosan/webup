@@ -26,7 +26,7 @@
 - 🔐 **No External Resources** - System fonts only, no JavaScript, no tracking
 - 📂 **Dropdown Menu** - Collapsible Projects menu with all 5 project detail pages
 - ✅ **W3C Validated** - HTML5 and CSS3 pass official W3C validation with badge links in footer
-- 🏗️ **Architecture Diagrams** - 7 PlantUML diagrams documenting structure, flow, and deployment
+- 🏗️ **Architecture Diagrams** - 7 Mermaid diagrams documenting structure, flow, and deployment
 - 🔧 **Build Automation** - Makefile targets for diagrams, PDFs, and validation
 - 🚀 **GitHub Actions** - Automated deployment to GitHub Pages and CI for documentation
 - 📚 **Learning Resources** - Curated HTML5/CSS learning path with milestones and exercises
@@ -54,6 +54,7 @@ webup/
 ├── 📄 LICENSE                 # MIT License
 ├── 📄 README.md               # This file
 ├── 📄 CHANGELOG.md            # Version history
+├── 📄 RELEASE-0.5.2.md        # Release notes
 ├── 📄 CONTRIBUTING.md         # Contribution guidelines
 ├── 📄 Makefile                # Build automation (diagrams, PDFs, validation)
 ├── 📁 .github/                # GitHub Actions workflows
@@ -75,17 +76,20 @@ webup/
 │   ├── 📕 theming.pdf         # CSS theming guide (PDF)
 │   ├── 📕 deployment.pdf      # Deployment guide (PDF)
 │   ├── 📕 quick-reference.pdf # Quick reference (PDF)
+│   ├── 📕 responsive-design.pdf # Responsive design guide (PDF)
 │   ├── 📕 learning.pdf        # Learning guide (PDF)
 │   ├── 📕 diagrams.pdf        # Diagrams gallery (PDF)
 │   ├── 📕 BUILD.pdf           # Build instructions (PDF)
-│   ├── 📁 diagrams/           # PlantUML source files
-│   │   ├── project-structure.puml
-│   │   ├── html-structure.puml
-│   │   ├── css-architecture.puml
-│   │   ├── navigation-flow.puml
-│   │   ├── seo-architecture.puml
-│   │   ├── theme-system.puml
-│   │   └── deployment-workflow.puml
+│   ├── 📁 diagrams/           # Mermaid source files
+│   │   ├── project-structure.mmd
+│   │   ├── html-structure.mmd
+│   │   ├── css-architecture.mmd
+│   │   ├── navigation-flow.mmd
+│   │   ├── seo-architecture.mmd
+│   │   ├── theme-system.mmd
+│   │   ├── deployment-workflow.mmd
+│   │   ├── mermaid-config.json   # Diagram colors and fonts
+│   │   └── puppeteer-config.json # Browser options for rendering
 │   ├── 📁 images/             # Rendered diagram PNGs
 │   │   ├── project-structure.png
 │   │   ├── html-structure.png
@@ -236,7 +240,7 @@ The website is fully responsive with three optimized layout modes:
 The project includes a `Makefile` for automating diagram generation and PDF documentation:
 
 ```bash
-# Regenerate all PlantUML diagrams to PNG
+# Regenerate all Mermaid diagrams to PNG
 make diagrams
 
 # Build all documentation PDFs
@@ -251,7 +255,14 @@ make validate-css
 make validate-all
 ```
 
-**Docker alternatives** (if you don't have PlantUML or asciidoctor-pdf installed locally):
+**Required tools:**
+
+```bash
+npm install -g @mermaid-js/mermaid-cli   # diagrams, needs Node.js (or: sudo snap install mermaid-cli)
+gem install asciidoctor-pdf              # PDFs, needs Ruby
+```
+
+**Docker alternatives** (if you don't have Mermaid CLI or asciidoctor-pdf installed locally):
 
 ```bash
 make docker-diagrams
@@ -297,7 +308,7 @@ Your site will be available at: `https://<username>.github.io/<repository>/`
 Builds diagrams and PDFs on every push or pull request. Artifacts are available for download.
 
 **What it does:**
-- Installs PlantUML, Graphviz, and AsciiDoc tools
+- Installs Mermaid CLI and AsciiDoc tools
 - Runs `make diagrams` to generate PNG diagrams
 - Runs `make pdfs` to build documentation PDFs
 - Uploads artifacts (PDFs and PNGs) for download

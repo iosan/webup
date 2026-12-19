@@ -1,0 +1,26 @@
+%% Repository layout: documentation and website are separate
+flowchart LR
+    root["webup/"]:::dark
+
+    root --> meta["README.md, CHANGELOG.md, LICENSE<br>CONTRIBUTING.md, RELEASE-0.5.2.md"]
+    root --> make["Makefile<br>builds diagrams and PDFs"]
+    root --> gh[".github/workflows/"]:::accent
+    root --> docs["docs/"]:::accent
+    root --> html["html/<br>published website"]:::accent
+
+    gh --> deploy["deploy.yml<br>publishes html/"]
+    gh --> build["build.yml<br>checks the docs build"]
+
+    docs --> adoc["*.adoc guides and *.pdf versions"]
+    docs --> mmd["diagrams/<br>Mermaid sources"]
+    docs --> png["images/<br>rendered diagrams"]
+    docs --> shots["screenshots/<br>desktop, tablet, mobile"]
+
+    html --> pages["index.html<br>image1.html to image5.html"]
+    html --> private["about.html, contact.html<br>impressum.html"]
+    html --> css["css/<br>style.css, themes.md"]
+    html --> img["images/<br>metal_01.jpeg to metal_05.jpeg<br>logo.png, favicon.ico, badges"]
+    html --> crawl["robots.txt, sitemap.xml<br>humans.txt"]
+
+    classDef dark fill:#3d2f21,stroke:#3d2f21,color:#ffffff
+    classDef accent fill:#d9a468,stroke:#8a5522,color:#333333

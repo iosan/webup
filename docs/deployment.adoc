@@ -12,7 +12,9 @@ v0.5.2, 2026-12-19
 
 This guide covers deploying the WebUp Industrial Engineering website to various hosting platforms. Since this is a static HTML/CSS website, deployment is straightforward and works with any static hosting service.
 
-image::deployment-workflow.png[Deployment workflow overview,align=center]
+image::deployment-workflow.png[Deployment workflow overview,align=center,pdfwidth=62%]
+
+This repository is published with GitHub Actions at https://iosan.github.io/webup/. See <<_github_actions>> for that setup.
 
 == Beginner Quick Start: Shared Hosting (FTP / cPanel / Plesk)
 

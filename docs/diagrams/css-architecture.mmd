@@ -1,0 +1,24 @@
+%% Design tokens in :root feed every section of style.css
+flowchart LR
+    tablet["max-width 768px<br>changes variables"]:::accent --> root
+    mobile["max-width 480px<br>changes variables"]:::accent --> root
+    root[":root<br>variables"]:::dark
+
+    root --> color["Colors<br>--color-primary, --color-accent<br>--color-background, --color-text-*"]
+    root --> space["Spacing and layout<br>--spacing-*, --content-width<br>--text-width, --nav-height"]
+    root --> gallery["Logo and gallery<br>--logo-size, --image-size<br>--gallery-gap, --image-rotation-*"]
+    root --> effect["Effects<br>--shadow-paper, --shadow-paper-hover<br>--transition-fast, --transition-smooth"]
+    root --> type["Typography<br>--font-family, --font-heading<br>--line-height-text"]
+
+    color & space & gallery & effect & type --> use["style.css<br>var()"]:::dark
+
+    use --> s1["Global styles"]
+    use --> s2["Top navigation"]
+    use --> s3["Header and buttons"]
+    use --> s4["Content, sheet, pager"]
+    use --> s5["Watermark"]
+    use --> s6["Image gallery"]
+    use --> s7["Footer"]
+
+    classDef dark fill:#3d2f21,stroke:#3d2f21,color:#ffffff
+    classDef accent fill:#d9a468,stroke:#8a5522,color:#333333

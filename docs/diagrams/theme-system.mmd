@@ -1,0 +1,25 @@
+%% One set of variables, several themes
+flowchart TB
+    dev(["Choose a theme"]):::dark
+    dev --> sepia["Dark Sepia<br>default"]:::sepia
+    dev --> blue["Blue Industrial"]:::blue
+    dev --> gray["Modern Gray"]:::gray
+    dev --> green["Deep Green"]:::green
+    dev --> orange["Warm Orange"]:::orange
+    dev --> navy["Professional Navy"]:::navy
+
+    sepia & blue & gray & green & orange & navy --> vars[":root variables<br>--color-primary, --color-primary-light<br>--color-accent, --color-accent-light<br>--color-background"]:::accent
+
+    vars --> dark["Navigation, hero, footer<br>--color-primary"]
+    vars --> button["Buttons, active menu line<br>--color-accent-light"]
+    vars --> link["Links<br>--color-accent"]
+    vars --> page["Page background<br>--color-background"]
+
+    classDef dark fill:#3d2f21,stroke:#3d2f21,color:#ffffff
+    classDef accent fill:#d9a468,stroke:#8a5522,color:#333333
+    classDef sepia fill:#3d2f21,stroke:#3d2f21,color:#ffffff
+    classDef blue fill:#1a3a52,stroke:#1a3a52,color:#ffffff
+    classDef gray fill:#2c3e50,stroke:#2c3e50,color:#ffffff
+    classDef green fill:#1e3a1a,stroke:#1e3a1a,color:#ffffff
+    classDef orange fill:#d35400,stroke:#d35400,color:#ffffff
+    classDef navy fill:#001f3f,stroke:#001f3f,color:#ffffff

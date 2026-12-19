@@ -1,0 +1,21 @@
+%% From a local change to the published website
+flowchart TB
+    edit["Edit html/ and docs/"]:::dark
+    edit --> local["Test locally<br>python -m http.server 8000"]
+    local --> docs["Rebuild diagrams and PDFs<br>make docs"]
+    docs --> push["Push a branch and<br>open a pull request"]
+    push --> build["build.yml<br>builds diagrams and PDFs"]:::accent
+    build --> ok{"Build passed?"}
+    ok -->|"no"| edit
+    ok -->|"yes"| merge["Merge into master"]:::dark
+    merge --> deploy["deploy.yml<br>copies html/ to gh-pages"]:::accent
+    deploy --> pages["GitHub Pages"]
+    pages --> live(["Website is live"]):::dark
+
+    merge -.->|"alternative"| other["Netlify or Vercel<br>publish directory: html"]
+    merge -.->|"alternative"| ftp["Own server<br>upload the contents of html/"]
+    other -.-> live
+    ftp -.-> live
+
+    classDef dark fill:#3d2f21,stroke:#3d2f21,color:#ffffff
+    classDef accent fill:#d9a468,stroke:#8a5522,color:#333333
